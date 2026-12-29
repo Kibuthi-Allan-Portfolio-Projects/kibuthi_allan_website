@@ -3,23 +3,28 @@
   display: grid;
   gap: 1.25rem;
 }
-
 .md-settings__group {
+  border: none;
+  padding: 0;
+  min-inline-size: 0;
   display: grid;
   gap: 0.5rem;
 }
-
 .md-settings__group-label {
   font: var(--md-sys-type-label);
   color: var(--md-sys-color-on-surface-muted);
 }
-
+.md-settings__options label {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--md-comp-button-touch);
+  cursor: pointer;
+}
 .md-settings__options {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
-
 /* Radios styled as chips; visible focus ring, real input for a11y. */
 .md-settings__option {
   position: absolute;
@@ -27,18 +32,15 @@
   block-size: 1px;
   opacity: 0;
 }
-
 .md-settings__option:checked + .md-chip--selectable {
   background-color: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
   box-shadow: inset 0 0 0 1px var(--md-sys-color-secondary);
 }
-
 .md-settings__option:focus-visible + .md-chip--selectable {
   outline: var(--md-comp-focus-ring);
   outline-offset: var(--md-comp-focus-offset);
 }
-
 .md-settings__reset {
   justify-self: start;
 }

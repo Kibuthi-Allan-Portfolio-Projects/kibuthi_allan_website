@@ -1,81 +1,72 @@
-/* .md-button — 36dp visual height, 48dp touch target, label case, no pill. */
+/* .md-button: 36dp visual height inside a 48dp touch target, no pill.
+   The fill is painted on ::before so the visual box stays 36dp. */
 .md-button {
+  --_fill: none;
+  --_ring: none;
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: var(--md-comp-button-touch);
-  padding: 0 1.5rem;
+  min-width: 4rem;
+  padding: 0 1rem;
   border: none;
-  border-radius: var(--md-sys-shape-medium);
+  background: transparent;
+  border-radius: var(--md-sys-shape-small);
+  color: var(--md-sys-color-primary);
   font: var(--md-sys-type-label);
+  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
   touch-action: manipulation;
-  transition:
-    box-shadow var(--md-sys-motion-duration-short)
-      var(--md-sys-motion-easing-standard),
-    background-color var(--md-sys-motion-duration-short)
-      var(--md-sys-motion-easing-standard);
 }
-
 .md-button::before {
-  /* 36dp visual core inside the 48dp touch target */
   content: "";
   position: absolute;
+  z-index: -1;
   inset: calc((var(--md-comp-button-touch) - var(--md-comp-button-height)) / 2)
     0;
   border-radius: inherit;
-  pointer-events: none;
+  background: var(--_fill);
+  box-shadow: var(--_ring);
+  transition: box-shadow var(--md-sys-motion-duration-short)
+    var(--md-sys-motion-easing-standard);
 }
-
 .md-button[data-variant="filled"] {
-  background: var(--md-sys-gradient-metal);
+  --_fill: var(--md-sys-gradient-metal);
+  --_ring: var(--md-sys-shadow-1);
   color: var(--md-sys-gradient-metal-ink);
 }
-
 .md-button[data-variant="tonal"] {
-  background-color: var(--md-sys-color-primary-container);
+  --_fill: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
 }
-
-.md-button[data-variant="text"] {
-  padding-inline: 0.75rem;
-  background-color: transparent;
-  color: var(--md-sys-color-primary);
-}
-
 .md-button[data-variant="outlined"] {
-  background-color: transparent;
-  color: var(--md-sys-color-primary);
-  box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-strong);
+  --_ring: inset 0 0 0 1px var(--md-sys-color-outline-strong);
 }
-
-.md-button:hover {
-  box-shadow: var(--md-sys-shadow-hover);
+.md-button:hover::before {
+  filter: brightness(1.08);
 }
-
-.md-button[data-variant="filled"]:hover {
-  filter: brightness(1.05);
+.md-button[data-variant="text"]:hover {
+  --_fill: var(--md-sys-color-surface-variant);
 }
-
-.md-button:active {
+.md-button:active::before {
   filter: brightness(0.92);
+  box-shadow: var(--md-sys-shadow-2);
 }
-
-.md-button:disabled {
+.md-button:disabled,
+.md-button[aria-disabled="true"] {
   cursor: not-allowed;
   opacity: 0.38;
-  box-shadow: none;
+  pointer-events: none;
 }
-
 .md-button[data-variant="filled"]:disabled {
-  background: none;
-  background-color: var(--md-sys-color-surface-variant);
-  color: var(--md-sys-color-on-surface-muted);
+  --_fill: var(--md-sys-color-surface-variant);
+  --_ring: none;
+  color: var(--md-sys-color-on-surface);
 }
-
 /* Circular FAB, 56dp, metallic — hero rule and FAB only get the gradient. */
 .md-fab {
   position: fixed;
@@ -94,4 +85,8 @@
   color: var(--md-sys-gradient-metal-ink);
   cursor: pointer;
   box-shadow: var(--md-sys-shadow-fab);
+}
+/* Styleguide specimen: same look, in the flow. */
+.md-fab--static {
+  position: static;
 }

@@ -1,8 +1,7 @@
 ---
 /**
- * /styleguide — dev-only (Phase 1, draft-labelled). Shows every theme
- * component and state across the current theme settings. Excluded from
- * the sitemap by robots/noindex; remove or gate before release (Phase 3).
+ * /styleguide: development only. getStaticPaths() returns nothing in a
+ * production build, so the page is neither emitted nor listed in the sitemap.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/ui/Button.astro";
@@ -11,16 +10,20 @@ import Chip from "../components/ui/Chip.astro";
 import Badge from "../components/ui/Badge.astro";
 import DraftBadge from "../components/ui/DraftBadge.astro";
 import TextField from "../components/forms/TextField.astro";
+import Panel from "../components/overlays/Panel.astro";
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { styleguide: "styleguide" } }] : [];
+}
 ---
 
-<BaseLayout title="Styleguide — kibuthi_allan (draft)">
+<BaseLayout title="Styleguide — kibuthi_allan (draft)" noindex>
   <section>
     <h1>
-      ~/styleguide{" "}
-      <span aria-hidden="true" class="term-prompt__glyphs">
-        $
-      </span>{" "}
-      <span class="term-type">ls components</span>
+      <span class="sr-only">Styleguide</span>
+      <span aria-hidden="true">
+        ~/styleguide <span class="term-prompt__glyphs">$</span>{" "}
+        <span class="term-type">ls</span>
+      </span>
       <span class="md-cursor" aria-hidden="true"></span>
     </h1>
     <p>
@@ -30,7 +33,9 @@ import TextField from "../components/forms/TextField.astro";
 
   <section aria-labelledby="sg-buttons">
     <h2 class="term-prompt" id="sg-buttons">
-      <span class="term-prompt__path">~/styleguide</span>{" "}
+      <span class="term-prompt__path" aria-hidden="true">
+        ~/styleguide
+      </span>{" "}
       <span class="term-prompt__glyphs" aria-hidden="true">
         $
       </span>{" "}
@@ -52,7 +57,9 @@ import TextField from "../components/forms/TextField.astro";
 
   <section aria-labelledby="sg-cards">
     <h2 class="term-prompt" id="sg-cards">
-      <span class="term-prompt__path">~/styleguide</span>{" "}
+      <span class="term-prompt__path" aria-hidden="true">
+        ~/styleguide
+      </span>{" "}
       <span class="term-prompt__glyphs" aria-hidden="true">
         $
       </span>{" "}
@@ -74,7 +81,9 @@ import TextField from "../components/forms/TextField.astro";
 
   <section aria-labelledby="sg-chips-badges">
     <h2 class="term-prompt" id="sg-chips-badges">
-      <span class="term-prompt__path">~/styleguide</span>{" "}
+      <span class="term-prompt__path" aria-hidden="true">
+        ~/styleguide
+      </span>{" "}
       <span class="term-prompt__glyphs" aria-hidden="true">
         $
       </span>{" "}
@@ -91,13 +100,17 @@ import TextField from "../components/forms/TextField.astro";
       <span class="term-tag">flutter</span>
       <Badge label="badge" variant="primary" />
       <Badge label="warn" variant="error" />
+      <Badge label="neutral" />
+      <DraftBadge status="sample" />
       <DraftBadge />
     </div>
   </section>
 
   <section aria-labelledby="sg-fields">
     <h2 class="term-prompt" id="sg-fields">
-      <span class="term-prompt__path">~/styleguide</span>{" "}
+      <span class="term-prompt__path" aria-hidden="true">
+        ~/styleguide
+      </span>{" "}
       <span class="term-prompt__glyphs" aria-hidden="true">
         $
       </span>{" "}
@@ -113,8 +126,61 @@ import TextField from "../components/forms/TextField.astro";
         label="Error state"
         error="Required field."
       />
+      <TextField name="demo-disabled" label="Disabled" disabled />
     </form>
   </section>
+
+  <section aria-labelledby="sg-overlays">
+    <h2 class="term-prompt" id="sg-overlays">
+      Panel, toast and FAB
+    </h2>
+    <div class="sg-row">
+      <button
+        type="button"
+        class="md-button"
+        data-variant="tonal"
+        id="sg-panel-open"
+      >
+        Open panel
+      </button>
+      {["info", "success", "error"].map((tone) => (
+        <button
+          type="button"
+          class="md-button"
+          data-variant="outlined"
+          data-toast={tone}
+        >
+          Toast: {tone}
+        </button>
+      ))}
+      <button
+        type="button"
+        class="md-fab md-fab--static"
+        aria-label="Get in touch (sample)"
+      >
+        +
+      </button>
+    </div>
+  </section>
+
+  <Panel id="sg-panel" title="Sample panel">
+    <p>Sample content. Drag the handle down on a phone to dismiss.</p>
+  </Panel>
+
+  <script>
+    import { initPanel } from "../lib/overlays/panel";
+    import { toast, type ToastTone } from "../lib/overlays/toast";
+
+    const panel = document.getElementById("sg-panel");
+    const trigger = document.getElementById("sg-panel-open");
+    if (panel instanceof HTMLDialogElement && trigger)
+      initPanel(panel, trigger);
+    for (const el of document.querySelectorAll<HTMLElement>("[data-toast]"))
+      el.addEventListener("click", () => {
+        const tone = el.dataset.toast as ToastTone;
+        toast({ message: `Sample ${tone} toast`, tone });
+      });
+  </script>
 
   <style>
     /* Placement-only utilities below; identity lives in component classes. */

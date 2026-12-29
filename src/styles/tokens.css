@@ -4,7 +4,6 @@
  * Naming: --md-ref-* raw ramps · --md-comp-* component-level constants.
  * --md-sys-* semantic tokens live in themes.css, one set per theme.
  */
-
 :root {
   /* ---- Candy-mint (default accent) reference ramp ---- */
   --md-ref-palette-mint-50: #e6fff1;
@@ -17,7 +16,7 @@
   --md-ref-palette-mint-700: #006b3f;
   --md-ref-palette-mint-800: #005230;
   --md-ref-palette-mint-900: #00472a;
-
+  --md-ref-palette-mint-950: #00210f; /* spec 4.1: ink on primary */
   /* ---- Amber phosphor accent ramp ---- */
   --md-ref-palette-amber-50: #fff8e6;
   --md-ref-palette-amber-100: #ffedb8;
@@ -29,7 +28,6 @@
   --md-ref-palette-amber-700: #8a4b00;
   --md-ref-palette-amber-800: #5c3200;
   --md-ref-palette-amber-900: #402400;
-
   /* ---- Ice cyan accent ramp ---- */
   --md-ref-palette-ice-50: #e6faff;
   --md-ref-palette-ice-100: #b8f0ff;
@@ -41,7 +39,6 @@
   --md-ref-palette-ice-700: #00647a;
   --md-ref-palette-ice-800: #004a5c;
   --md-ref-palette-ice-900: #003a48;
-
   /* ---- Neutrals ---- */
   --md-ref-palette-neutral-0: #ffffff;
   --md-ref-palette-neutral-4: #0a0a0a;
@@ -53,33 +50,28 @@
   --md-ref-palette-neutral-87: #d9d9d9;
   --md-ref-palette-neutral-98: #fafafa;
   --md-ref-palette-neutral-100: #ffffff;
-
   /* Error tones (dark error differs from Guide #b00020: too low contrast on #121212) */
   --md-ref-palette-error-dark: #cf6679;
   --md-ref-palette-error-light: #b00020;
-
   /* ---- Shape scale (Material preset; shape preset swaps --md-sys-shape-*) ---- */
   --md-ref-shape-none: 0rem;
   --md-ref-shape-extra-small: 0.125rem; /* 2dp */
   --md-ref-shape-small: 0.25rem; /* 4dp */
   --md-ref-shape-medium: 0.5rem; /* 8dp */
   --md-ref-shape-large: 1rem; /* 16dp */
-
   /* ---- Elevation (dark: white overlay model, Guide's table) ---- */
   --md-ref-elevation-1: rgba(255, 255, 255, 0.05);
   --md-ref-elevation-2: rgba(255, 255, 255, 0.07);
   --md-ref-elevation-3: rgba(255, 255, 255, 0.08);
   --md-ref-elevation-4: rgba(255, 255, 255, 0.09);
   --md-ref-elevation-5: rgba(255, 255, 255, 0.11);
-
   /* ---- Motion refs ---- */
-  --md-ref-motion-duration-short: 150ms;
+  --md-ref-motion-duration-short: 200ms;
   --md-ref-motion-duration-medium: 300ms;
-  --md-ref-motion-duration-long: 500ms;
-  --md-ref-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-ref-motion-duration-long: 375ms;
+  --md-ref-motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --md-ref-motion-easing-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
   --md-ref-motion-easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-
   /* ---- Metallic finish (hero rule, primary button, FAB only) ---- */
   --md-comp-gradient-metal-dark: linear-gradient(
     135deg,
@@ -88,14 +80,13 @@
     var(--md-ref-palette-mint-300) 38%,
     var(--md-ref-palette-mint-500) 70%
   );
-  --md-comp-gradient-metal-dark-ink: var(--md-ref-palette-mint-900);
+  --md-comp-gradient-metal-dark-ink: var(--md-ref-palette-mint-950);
   --md-comp-gradient-metal-light: linear-gradient(
     135deg,
     var(--md-ref-palette-mint-700) 0%,
     var(--md-ref-palette-mint-800) 100%
   );
   --md-comp-gradient-metal-light-ink: var(--md-ref-palette-neutral-100);
-
   /* ---- Component tokens (Guide dimensions) ---- */
   --md-comp-button-height: 2.25rem; /* 36dp visual */
   --md-comp-button-touch: 3rem; /* 48dp touch target */
@@ -106,20 +97,21 @@
   --md-comp-chip-radius: 0.5rem; /* chips keep 8dp radius — not pills */
   --md-comp-focus-ring: 2px solid var(--md-sys-color-secondary);
   --md-comp-focus-offset: 2px;
-
+  --md-comp-text-field-height: 3.5rem; /* 56dp */
+  --md-comp-panel-max: 25rem; /* 400px */
   /* ---- Layout grid ---- */
   --md-comp-margin-compact: 1rem; /* 16dp */
   --md-comp-margin-medium: 1.5rem; /* 24dp */
   --md-comp-content-max: 60ch; /* body measure */
-
   /* ---- Shadows & overlay tints (kept here; nothing raw outside this file) ---- */
   --md-ref-shadow-1:
-    0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+    0 1px 3px rgba(0, 0, 0, 0.14), 0 1px 2px rgba(0, 0, 0, 0.12);
   --md-ref-shadow-2:
-    0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 8px 3px rgba(0, 0, 0, 0.15);
-  --md-ref-shadow-hover: 0 1px 3px 1px rgba(0, 0, 0, 0.3);
-  --md-ref-shadow-fab: 0 4px 8px 3px rgba(0, 0, 0, 0.35);
-  --md-ref-shadow-nav: 0 -1px 3px rgba(0, 0, 0, 0.3);
+    0 3px 8px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.1);
+  --md-ref-shadow-hover: 0 2px 5px rgba(0, 0, 0, 0.14);
+  --md-ref-shadow-fab: 0 4px 10px rgba(0, 0, 0, 0.14);
+  --md-ref-shadow-nav: 0 -2px 8px rgba(0, 0, 0, 0.14);
+  --md-ref-shadow-panel: 0 0 24px rgba(0, 0, 0, 0.14);
   --md-ref-crt-scanline: rgba(255, 255, 255, 0.02);
   --md-ref-crt-vignette: rgba(0, 0, 0, 0.25);
 }

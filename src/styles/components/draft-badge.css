@@ -6,8 +6,7 @@
   padding: 0.125rem 0.5rem;
   border: 1px dashed var(--md-sys-color-secondary);
   border-radius: var(--md-sys-shape-small);
-  font: var(--md-sys-type-label);
-  font-size: 0.75rem;
+  font: var(--md-sys-type-label-medium);
   color: var(--md-sys-color-secondary);
   text-transform: uppercase;
   letter-spacing: 0.08em;

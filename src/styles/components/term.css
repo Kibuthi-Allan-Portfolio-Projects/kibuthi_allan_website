@@ -4,30 +4,28 @@
   font: var(--md-sys-type-title);
   color: var(--md-sys-color-on-surface-strong);
 }
-
 .term-prompt__path {
   color: var(--md-sys-color-primary);
 }
-
 .term-prompt__dollar {
   color: var(--md-sys-color-on-surface-muted);
 }
-
 /* Glyphs are decoration only — aria-hidden in markup; SRs get the plain heading. */
 .term-prompt__glyphs {
   color: var(--md-sys-color-on-surface-muted);
 }
-
+.term-prompt__path,
+.term-tag {
+  overflow-wrap: anywhere;
+}
 .term-tag {
   font: var(--md-sys-type-code);
   color: var(--md-sys-color-primary);
 }
-
 .term-tag::before {
   content: "--";
   color: var(--md-sys-color-on-surface-muted);
 }
-
 /* Hero one-shot typing: text is fully in the HTML; animation never delays it. */
 .term-type {
   display: inline-block;
@@ -35,7 +33,6 @@
   white-space: nowrap;
   animation: md-term-type 1.2s steps(32, end) both;
 }
-
 @keyframes md-term-type {
   from {
     max-inline-size: 0;
@@ -44,7 +41,6 @@
     max-inline-size: 100%;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .term-type {
     animation: none;

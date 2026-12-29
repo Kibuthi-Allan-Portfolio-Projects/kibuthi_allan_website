@@ -8,18 +8,15 @@
  * The inline copy is minimal; this module is the full controller used by
  * the settings panel and re-applied on `astro:after-swap`.
  */
-
 import {
   ALLOWED_VALUES,
   DEFAULT_SETTINGS,
   STORAGE_KEY,
 } from "../../config/theme";
 import type { ThemeSettings } from "../../types/theme";
-
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
-
 /** Validate a parsed storage payload against the typed lists. */
 export function validateSettings(raw: unknown): Partial<ThemeSettings> {
   const out: Partial<ThemeSettings> = {};
@@ -38,7 +35,6 @@ export function validateSettings(raw: unknown): Partial<ThemeSettings> {
   }
   return out;
 }
-
 export function readStoredSettings(): Partial<ThemeSettings> {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -48,7 +44,6 @@ export function readStoredSettings(): Partial<ThemeSettings> {
     return {};
   }
 }
-
 export function saveSettings(settings: ThemeSettings): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
@@ -56,14 +51,12 @@ export function saveSettings(settings: ThemeSettings): void {
     // Private mode / storage disabled: settings stay session-only.
   }
 }
-
 function resolveMode(mode: ThemeSettings["mode"]): "dark" | "light" {
   if (mode !== "system") return mode;
   return window.matchMedia("(prefers-color-scheme: light)").matches
     ? "light"
     : "dark";
 }
-
 /** Apply settings to <html>. `mode` is stored as chosen; `data-mode` gets
  *  the resolved dark/light so CSS only handles concrete themes. */
 export function applySettings(settings: ThemeSettings): void {
@@ -77,39 +70,35 @@ export function applySettings(settings: ThemeSettings): void {
   root.dataset.motion = settings.motion;
   root.dataset.crt = settings.crt;
 }
-
+/** What is applied now. <html> is the source of truth, so changes still
+ *  accumulate when storage is unavailable. */
 export function currentSettings(): ThemeSettings {
-  const root = document.documentElement;
-  const stored = readStoredSettings();
+  const { dataset } = document.documentElement;
   return {
     ...DEFAULT_SETTINGS,
-    ...stored,
-    mode:
-      (root.dataset.storedMode as ThemeSettings["mode"]) ??
-      stored.mode ??
-      DEFAULT_SETTINGS.mode,
+    ...readStoredSettings(),
+    ...validateSettings({ ...dataset, mode: dataset.storedMode }),
   };
 }
-
-let systemQuery: MediaQueryList | null = null;
-
-/** Live-track the OS colour scheme while mode is "system". */
-export function watchSystemMode(getSettings: () => ThemeSettings): void {
-  systemQuery ??= window.matchMedia("(prefers-color-scheme: light)");
-  systemQuery.addEventListener("change", () => {
-    if (getSettings().mode === "system") applySettings(getSettings());
-  });
+let watching = false;
+/** Live-track the OS colour scheme while mode is "system". Binds once. */
+export function watchSystemMode(): void {
+  if (watching) return;
+  watching = true;
+  window
+    .matchMedia("(prefers-color-scheme: light)")
+    .addEventListener("change", () => {
+      const settings = currentSettings();
+      if (settings.mode === "system") applySettings(settings);
+    });
 }
-
 export function resetSettings(): ThemeSettings {
   saveSettings(DEFAULT_SETTINGS);
   applySettings(DEFAULT_SETTINGS);
   return DEFAULT_SETTINGS;
 }
-
 /** Wire the page: apply stored settings and start system tracking. */
 export function initTheme(): void {
-  const settings = currentSettings();
-  applySettings(settings);
-  watchSystemMode(currentSettings);
+  applySettings(currentSettings());
+  watchSystemMode();
 }

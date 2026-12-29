@@ -1,9 +1,27 @@
 ---
 /** Top app bar, 56dp. Compact: pairs with the bottom nav; medium+: primary nav. */
+import { NAV_ITEMS, isCurrent } from "../../config/navigation";
+import { SITE } from "../../config/site";
 ---
 
 <header class="md-app-bar">
-  <span class="md-app-bar__title">~/kibuthi_allan</span>
+  <a class="md-app-bar__title" href="/">
+    {SITE.prompt}
+  </a>
+  <nav class="md-app-bar__nav" aria-label="Primary">
+    {NAV_ITEMS.map((item) => (
+      <a
+        class="md-app-bar__link"
+        href={item.href}
+        aria-current={
+          isCurrent(item.href, Astro.url.pathname) ? "page" : undefined
+        }
+      >
+        {item.label}
+        {!item.ready && <small>(draft)</small>}
+      </a>
+    ))}
+  </nav>
   <button
     type="button"
     class="md-app-bar__action"

@@ -3,12 +3,11 @@
  * Cascade order: theme, base, components, utilities — a utility can
  * always adjust a component. Tailwind reads tokens; it defines no look.
  */
-
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./themes.css";
-@import "./base.css";
-@import "./motion.css";
+@import "./base.css" layer(base);
+@import "./motion.css" layer(components);
 @import "./components/button.css" layer(components);
 @import "./components/card.css" layer(components);
 @import "./components/chip.css" layer(components);
@@ -17,11 +16,11 @@
 @import "./components/draft-badge.css" layer(components);
 @import "./components/app-bar.css" layer(components);
 @import "./components/bottom-nav.css" layer(components);
-@import "./components/sheet.css" layer(components);
+@import "./components/panel.css" layer(components);
 @import "./components/settings.css" layer(components);
 @import "./components/term.css" layer(components);
 @import "./components/crt.css" layer(components);
-
+@import "./components/toast.css" layer(components);
 @theme inline {
   --color-*: initial; /* no default Tailwind palette */
   --color-primary: var(--md-sys-color-primary);
@@ -44,16 +43,17 @@
   --color-on-surface-muted: var(--md-sys-color-on-surface-muted);
   --color-outline: var(--md-sys-color-outline);
   --color-outline-strong: var(--md-sys-color-outline-strong);
-
+  --color-scrim: var(--md-sys-color-scrim);
+  --color-inverse-surface: var(--md-sys-color-inverse-surface);
+  --color-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
+  --color-inverse-primary: var(--md-sys-color-inverse-primary);
   --font-body: var(--md-sys-font-body);
   --font-mono: var(--md-sys-font-mono);
-
   --radius-*: initial;
   --radius-sm: var(--md-sys-shape-small);
   --radius-md: var(--md-sys-shape-medium);
   --radius-lg: var(--md-sys-shape-large);
 }
-
 @theme {
   --breakpoint-*: initial;
   --breakpoint-medium: 37.5rem; /* 600px */

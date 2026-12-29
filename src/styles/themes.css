@@ -4,13 +4,11 @@
  * [data-shape] / [data-motion] / [data-crt] on <html> select themes.
  * No runtime colour derivation; presets only (Guide meta.scope).
  */
-
 :root {
   color-scheme: dark;
-
   /* Colour roles — dark, candy-mint default */
   --md-sys-color-primary: var(--md-ref-palette-mint-300);
-  --md-sys-color-on-primary: var(--md-ref-palette-mint-900);
+  --md-sys-color-on-primary: var(--md-ref-palette-mint-950);
   --md-sys-color-primary-container: var(--md-ref-palette-mint-800);
   --md-sys-color-on-primary-container: var(--md-ref-palette-mint-100);
   --md-sys-color-secondary: var(--md-ref-palette-amber-300);
@@ -27,34 +25,34 @@
   --md-sys-color-surface-elev-2: var(--md-ref-elevation-2);
   --md-sys-color-surface-elev-3: var(--md-ref-elevation-3);
   --md-sys-color-surface-variant: var(--md-ref-palette-neutral-12);
-  --md-sys-color-on-surface: rgba(255, 255, 255, 0.87);
+  --md-sys-color-on-surface: var(--md-ref-palette-neutral-100);
   --md-sys-color-on-surface-strong: var(--md-ref-palette-neutral-100);
-  --md-sys-color-on-surface-muted: rgba(255, 255, 255, 0.6);
+  --md-sys-color-on-surface-muted: rgba(255, 255, 255, 0.7);
   --md-sys-color-outline: rgba(255, 255, 255, 0.24);
   --md-sys-color-outline-strong: rgba(255, 255, 255, 0.4);
   --md-sys-color-scrim: rgba(0, 0, 0, 0.6);
-
+  /* Snackbar uses the inverse surface */
+  --md-sys-color-inverse-surface: var(--md-ref-palette-neutral-87);
+  --md-sys-color-inverse-on-surface: var(--md-ref-palette-neutral-6);
+  --md-sys-color-inverse-primary: var(--md-ref-palette-mint-800);
   /* Metallic finish */
   --md-sys-gradient-metal: var(--md-comp-gradient-metal-dark);
   --md-sys-gradient-metal-ink: var(--md-comp-gradient-metal-dark-ink);
-
   /* Typography */
   --md-sys-font-body: var(--font-roboto), system-ui, sans-serif;
   --md-sys-font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-
   /* Named type slots (rem) */
-  --md-sys-type-display: 2.25rem / 1.15 var(--md-sys-font-mono);
-  --md-sys-type-headline: 1.5rem / 1.25 var(--md-sys-font-mono);
-  --md-sys-type-title: 1.125rem / 1.35 var(--md-sys-font-mono);
-  --md-sys-type-body: 1rem / 1.6 var(--md-sys-font-body);
-  --md-sys-type-label: 0.875rem / 1.2 var(--md-sys-font-mono);
-  --md-sys-type-code: 0.875rem / 1.5 var(--md-sys-font-mono);
-
+  --md-sys-type-display: 400 2.25rem / 1.22 var(--md-sys-font-mono);
+  --md-sys-type-headline: 400 1.5rem / 1.33 var(--md-sys-font-mono);
+  --md-sys-type-title: 400 1.375rem / 1.27 var(--md-sys-font-mono);
+  --md-sys-type-body: 400 1rem / 1.5 var(--md-sys-font-body);
+  --md-sys-type-label: 500 0.875rem / 1.43 var(--md-sys-font-mono);
+  --md-sys-type-label-medium: 500 0.75rem / 1.33 var(--md-sys-font-mono);
+  --md-sys-type-code: 400 0.875rem / 1.43 var(--md-sys-font-mono);
   /* Shape (Material preset default: 2/4/8dp) */
   --md-sys-shape-small: var(--md-ref-shape-extra-small);
   --md-sys-shape-medium: var(--md-ref-shape-small);
   --md-sys-shape-large: var(--md-ref-shape-medium);
-
   /* Motion */
   --md-sys-motion-duration-short: var(--md-ref-motion-duration-short);
   --md-sys-motion-duration-medium: var(--md-ref-motion-duration-medium);
@@ -62,24 +60,21 @@
   --md-sys-motion-easing-standard: var(--md-ref-motion-easing-standard);
   --md-sys-motion-easing-emphasized: var(--md-ref-motion-easing-emphasized);
   --md-sys-motion-easing-spring: var(--md-ref-motion-easing-spring);
-
   /* Shadows & overlays */
   --md-sys-shadow-1: var(--md-ref-shadow-1);
   --md-sys-shadow-2: var(--md-ref-shadow-2);
   --md-sys-shadow-hover: var(--md-ref-shadow-hover);
   --md-sys-shadow-fab: var(--md-ref-shadow-fab);
   --md-sys-shadow-nav: var(--md-ref-shadow-nav);
+  --md-sys-shadow-panel: var(--md-ref-shadow-panel);
   --md-sys-crt-scanline: var(--md-ref-crt-scanline);
   --md-sys-crt-vignette: var(--md-ref-crt-vignette);
-
   /* CRT accent layer strength (off) */
   --md-sys-crt-opacity: 0;
 }
-
 /* ---------------- Light mode ---------------- */
 [data-mode="light"] {
   color-scheme: light;
-
   --md-sys-color-primary: var(--md-ref-palette-mint-700);
   --md-sys-color-on-primary: var(--md-ref-palette-neutral-100);
   --md-sys-color-primary-container: var(--md-ref-palette-mint-100);
@@ -100,53 +95,78 @@
   --md-sys-color-surface-variant: var(--md-ref-palette-mint-50);
   --md-sys-color-on-surface: rgba(0, 0, 0, 0.87);
   --md-sys-color-on-surface-strong: rgba(0, 0, 0, 1);
-  --md-sys-color-on-surface-muted: rgba(0, 0, 0, 0.55);
+  --md-sys-color-on-surface-muted: rgba(0, 0, 0, 0.6);
   --md-sys-color-outline: rgba(0, 0, 0, 0.22);
   --md-sys-color-outline-strong: rgba(0, 0, 0, 0.4);
   --md-sys-color-scrim: rgba(0, 0, 0, 0.4);
-
+  --md-sys-color-inverse-surface: var(--md-ref-palette-neutral-20);
+  --md-sys-color-inverse-on-surface: var(--md-ref-palette-neutral-100);
+  --md-sys-color-inverse-primary: var(--md-ref-palette-mint-300);
   --md-sys-gradient-metal: var(--md-comp-gradient-metal-light);
   --md-sys-gradient-metal-ink: var(--md-comp-gradient-metal-light-ink);
-
-  --md-sys-type-display: 2.25rem / 1.15 var(--md-sys-font-mono);
 }
-
 /* ---------------- Accent presets ---------------- */
 /* Each accent re-points only the roles that change; everything cascades. */
-
 [data-accent="amber-phosphor"] {
+  --md-sys-gradient-metal: linear-gradient(
+    135deg,
+    var(--md-ref-palette-amber-200) 0%,
+    var(--md-ref-palette-amber-400) 30%,
+    var(--md-ref-palette-amber-300) 38%,
+    var(--md-ref-palette-amber-500) 70%
+  );
+  --md-sys-gradient-metal-ink: var(--md-ref-palette-amber-900);
+  --md-sys-color-inverse-primary: var(--md-ref-palette-amber-800);
   --md-sys-color-primary: var(--md-ref-palette-amber-300);
   --md-sys-color-on-primary: #201a00;
   --md-sys-color-primary-container: var(--md-ref-palette-amber-800);
   --md-sys-color-on-primary-container: var(--md-ref-palette-amber-100);
 }
-
 [data-mode="light"][data-accent="amber-phosphor"] {
+  --md-sys-gradient-metal: linear-gradient(
+    135deg,
+    var(--md-ref-palette-amber-700) 0%,
+    var(--md-ref-palette-amber-800) 100%
+  );
+  --md-sys-gradient-metal-ink: var(--md-ref-palette-neutral-100);
+  --md-sys-color-inverse-primary: var(--md-ref-palette-amber-300);
   --md-sys-color-primary: var(--md-ref-palette-amber-700);
   --md-sys-color-on-primary: var(--md-ref-palette-neutral-100);
   --md-sys-color-primary-container: var(--md-ref-palette-amber-100);
   --md-sys-color-on-primary-container: var(--md-ref-palette-amber-900);
 }
-
 [data-accent="ice-cyan"] {
+  --md-sys-gradient-metal: linear-gradient(
+    135deg,
+    var(--md-ref-palette-ice-200) 0%,
+    var(--md-ref-palette-ice-400) 30%,
+    var(--md-ref-palette-ice-300) 38%,
+    var(--md-ref-palette-ice-500) 70%
+  );
+  --md-sys-gradient-metal-ink: var(--md-ref-palette-ice-900);
+  --md-sys-color-inverse-primary: var(--md-ref-palette-ice-800);
   --md-sys-color-primary: var(--md-ref-palette-ice-300);
   --md-sys-color-on-primary: #00202a;
   --md-sys-color-primary-container: var(--md-ref-palette-ice-800);
   --md-sys-color-on-primary-container: var(--md-ref-palette-ice-100);
 }
-
 [data-mode="light"][data-accent="ice-cyan"] {
+  --md-sys-gradient-metal: linear-gradient(
+    135deg,
+    var(--md-ref-palette-ice-700) 0%,
+    var(--md-ref-palette-ice-800) 100%
+  );
+  --md-sys-gradient-metal-ink: var(--md-ref-palette-neutral-100);
+  --md-sys-color-inverse-primary: var(--md-ref-palette-ice-300);
   --md-sys-color-primary: var(--md-ref-palette-ice-700);
   --md-sys-color-on-primary: var(--md-ref-palette-neutral-100);
   --md-sys-color-primary-container: var(--md-ref-palette-ice-100);
   --md-sys-color-on-primary-container: var(--md-ref-palette-ice-900);
 }
-
 /* ---------------- Font presets ---------------- */
 [data-font="all-mono"] {
   --md-sys-font-body: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
-
 /* ---------------- Shape presets ---------------- */
 /* "Soft" is a deliberate, logged exception to the Guide's 2dp rule. */
 [data-shape="square"] {
@@ -154,16 +174,14 @@
   --md-sys-shape-medium: var(--md-ref-shape-none);
   --md-sys-shape-large: var(--md-ref-shape-none);
 }
-
 [data-shape="soft"] {
   --md-sys-shape-small: var(--md-ref-shape-small);
   --md-sys-shape-medium: var(--md-ref-shape-medium);
   --md-sys-shape-large: 0.75rem;
 }
-
 /* ---------------- Motion presets ---------------- */
 /* Full is default. Reduced shortens durations and kills non-essential motion.
-   An OS reduced-motion preference is never overridden upward (see base.css). */
+   An OS reduced-motion preference is never overridden upward (see motion.css). */
 [data-motion="reduced"] {
   --md-sys-motion-duration-short: 1ms;
   --md-sys-motion-duration-medium: 1ms;
@@ -171,7 +189,6 @@
   --md-sys-motion-easing-emphasized: linear;
   --md-sys-motion-easing-spring: linear;
 }
-
 /* ---------------- CRT accent ---------------- */
 [data-crt="on"] {
   --md-sys-crt-opacity: 1;

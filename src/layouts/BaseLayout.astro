@@ -4,14 +4,20 @@ import { ALLOWED_VALUES, DEFAULT_SETTINGS, STORAGE_KEY } from "../config/theme";
 import AppHeader from "../components/layout/AppHeader.astro";
 import AppBottomNav from "../components/layout/AppBottomNav.astro";
 import SettingsPanel from "../components/overlays/SettingsPanel.astro";
+import Toaster from "../components/overlays/Toaster.astro";
 import "../styles/app.css";
 
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { title, description = "Allan Kibuthi — portfolio" } = Astro.props;
+const {
+  title,
+  description = "Allan Kibuthi — portfolio",
+  noindex = false,
+} = Astro.props;
 
 // The inline head script is generated from the same config constants the
 // runtime controller uses, so the allowed-value lists have one source.
@@ -56,9 +62,11 @@ try {
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+    {noindex && <meta name="robots" content="noindex" />}
     <title>{title}</title>
-    <Font cssVariable="--font-jetbrains-mono" preload />
-    <Font cssVariable="--font-roboto" preload />
+    <!-- Preload only the weights visible above the fold. -->
+    <Font cssVariable="--font-jetbrains-mono" preload={[{ weight: "400" }]} />
+    <Font cssVariable="--font-roboto" preload={[{ weight: "400" }]} />
     <script is:inline set:html={themeBootstrap} />
   </head>
   <body>
@@ -71,9 +79,10 @@ try {
     </main>
     <AppBottomNav />
     <SettingsPanel />
+    <Toaster />
     <div class="md-crt-overlay" aria-hidden="true"></div>
     <script>
-      // Module scripts run once per page load and re-run on view transitions.
+      // Runs once per page load; after-swap covers client-side navigation.
       import { initTheme } from "../lib/theme/apply-theme";
       import { initSettingsPanel } from "../lib/overlays/settings-panel";
 

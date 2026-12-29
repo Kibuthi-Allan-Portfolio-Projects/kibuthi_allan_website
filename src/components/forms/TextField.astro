@@ -5,8 +5,16 @@ interface Props {
   type?: "text" | "email" | "url";
   required?: boolean;
   error?: string;
+  disabled?: boolean;
 }
-const { name, label, type = "text", required = false, error } = Astro.props;
+const {
+  name,
+  label,
+  type = "text",
+  required = false,
+  error,
+  disabled = false,
+} = Astro.props;
 const id = `field-${name}`;
 ---
 
@@ -20,6 +28,7 @@ const id = `field-${name}`;
     name={name}
     type={type}
     required={required}
+    disabled={disabled}
     aria-invalid={error ? "true" : undefined}
     aria-describedby={error ? `${id}-error` : undefined}
   />

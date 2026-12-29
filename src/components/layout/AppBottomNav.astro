@@ -1,22 +1,28 @@
 ---
-/** Bottom nav, 56dp, compact only. Items: Home, Projects, Blog, Contact. */
-const items = [
-  { href: "/", label: "Home" },
-  { href: "/projects", label: "Projects" },
-  { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact" },
-] as const;
-const current = Astro.url.pathname;
+/** Bottom nav, 56dp, compact only. */
+import { NAV_ITEMS, isCurrent } from "../../config/navigation";
 ---
 
 <nav class="md-bottom-nav" aria-label="Primary">
-  {items.map((item) => (
+  {NAV_ITEMS.map((item) => (
     <a
       class="md-bottom-nav__item"
       href={item.href}
-      aria-current={current === item.href ? "page" : undefined}
+      aria-current={
+        isCurrent(item.href, Astro.url.pathname) ? "page" : undefined
+      }
     >
-      {item.label}
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d={item.icon} />
+      </svg>
+      <span>{item.label}</span>
+      {!item.ready && <span class="md-bottom-nav__draft">draft</span>}
     </a>
   ))}
 </nav>

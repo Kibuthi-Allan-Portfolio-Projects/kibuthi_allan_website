@@ -11,17 +11,13 @@
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-
 const ROOT = new URL("..", import.meta.url).pathname;
 const TOKEN_FILES = ["src/styles/tokens.css", "src/styles/themes.css"];
-
 const failures = [];
-
 /* ---------- 1-3: source scan ---------- */
 const colourPattern = /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/;
 const arbitraryPattern = /[\w-]+-\[[^\]]+\]/;
 const darkVariantPattern = /\bdark:[\w-]+/;
-
 function walk(dir, files = []) {
   for (const entry of readdirSync(dir)) {
     const full = join(dir, entry);
@@ -34,7 +30,6 @@ function walk(dir, files = []) {
   }
   return files;
 }
-
 for (const file of walk(join(ROOT, "src"))) {
   const rel = relative(ROOT, file);
   if (TOKEN_FILES.includes(rel)) continue;
@@ -51,21 +46,20 @@ for (const file of walk(join(ROOT, "src"))) {
       failures.push(`${rel}:${i + 1} dark: variant (themes swap tokens)`);
   });
 }
-
 /* ---------- parse themes.css + tokens.css into var maps ---------- */
 const tokensCss = readFileSync(join(ROOT, "src/styles/tokens.css"), "utf8");
 const themesCss = readFileSync(join(ROOT, "src/styles/themes.css"), "utf8");
-
 /** Split CSS into [selector, body] blocks (flat file, no nesting). */
 function parseBlocks(cssRaw) {
   const css = cssRaw.replace(/\/\*[\s\S]*?\*\//g, "");
   const blocks = [];
   const re = /([^{}]+)\{([^{}]*)\}/g;
   let m;
-  while ((m = re.exec(css)) !== null) blocks.push([m[1].trim(), m[2]]);
+  // Normalise quotes so selector matching does not depend on formatting.
+  while ((m = re.exec(css)) !== null)
+    blocks.push([m[1].trim().replaceAll('"', "'"), m[2]]);
   return blocks;
 }
-
 const globalVars = new Map();
 for (const [sel, body] of [
   ...parseBlocks(tokensCss),
@@ -74,7 +68,6 @@ for (const [sel, body] of [
   if (sel === ":root")
     for (const [k, v] of parseDecls(body)) globalVars.set(k, v);
 }
-
 function parseDecls(body) {
   return body
     .split(";")
@@ -82,7 +75,6 @@ function parseDecls(body) {
     .filter((p) => p.length >= 2)
     .map((p) => [p[0].trim(), p.slice(1).join(":").trim()]);
 }
-
 /** Resolve var() chains against a scope: globalVars + block overrides. */
 function resolve(value, scope, seen = new Set()) {
   if (seen.has(value)) return value;
@@ -92,7 +84,6 @@ function resolve(value, scope, seen = new Set()) {
     return v ? resolve(v, scope, seen) : "";
   });
 }
-
 function themeScope(selectors) {
   const scope = new Map();
   for (const [sel, body] of parseBlocks(themesCss)) {
@@ -101,7 +92,6 @@ function themeScope(selectors) {
   }
   return scope;
 }
-
 /* ---------- 4: required sys tokens in every mode theme ---------- */
 const REQUIRED_SYS = [
   "color-primary",
@@ -125,6 +115,10 @@ const REQUIRED_SYS = [
   "color-outline",
   "color-outline-strong",
   "color-scrim",
+  "color-inverse-surface",
+  "color-inverse-on-surface",
+  "color-inverse-primary",
+  "type-label-medium",
   "gradient-metal",
   "gradient-metal-ink",
   "font-body",
@@ -145,7 +139,16 @@ const REQUIRED_SYS = [
   "motion-easing-emphasized",
   "motion-easing-spring",
 ];
-
+// A renamed or missing block must fail, never silently fall back to dark.
+const selectors = new Set(parseBlocks(themesCss).map(([sel]) => sel));
+for (const sel of [
+  "[data-mode='light']",
+  "[data-accent='amber-phosphor']",
+  "[data-mode='light'][data-accent='amber-phosphor']",
+  "[data-accent='ice-cyan']",
+  "[data-mode='light'][data-accent='ice-cyan']",
+])
+  if (!selectors.has(sel)) failures.push(`missing theme block ${sel}`);
 const darkScope = themeScope([":root"]);
 const lightScope = themeScope([":root", "[data-mode='light']"]);
 for (const token of REQUIRED_SYS) {
@@ -160,7 +163,6 @@ for (const token of REQUIRED_SYS) {
       failures.push(`unresolvable sys token ${name} in ${label} theme`);
   }
 }
-
 /* ---------- 5: contrast ---------- */
 function parseColour(raw) {
   const v = raw.trim();
@@ -179,36 +181,45 @@ function parseColour(raw) {
   }
   return null;
 }
-
 function composite(fg, bg) {
   const a = fg[3];
   return fg.slice(0, 3).map((c, i) => c * a + bg[i] * (1 - a));
 }
-
 function luminance([r, g, b]) {
   const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
   return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 }
-
 function contrast(fg, bg) {
   const l1 = luminance(fg);
   const l2 = luminance(bg);
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
-
-/** Every text role over every surface/backdrop it can sit on. */
-const PAIRS = [
-  ["color-on-surface", ["color-surface", "color-background"]],
-  ["color-on-surface-strong", ["color-surface", "color-background"]],
-  ["color-on-surface-muted", ["color-surface", "color-background"]],
-  ["color-on-primary", ["color-primary"]],
-  ["color-on-primary-container", ["color-primary-container"]],
-  ["color-on-secondary", ["color-secondary"]],
-  ["color-on-secondary-container", ["color-secondary-container"]],
-  ["color-on-tertiary", ["color-tertiary"]],
-  ["color-on-error", ["color-error"]],
+/** Text roles that sit on page surfaces, including elevated ones. */
+const ON_SURFACES = [
+  "color-on-surface",
+  "color-on-surface-strong",
+  "color-on-surface-muted",
+  "color-primary",
+  "color-secondary",
 ];
-
+/** Error text is only placed on flat and elevation-1 surfaces
+ *  (#CF6679 spec colour reaches 4.5:1 there but not on elev 2/3). */
+const ERROR_MAX_ELEVATION = 1;
+/** null = flat; otherwise the overlay composited onto the surface. */
+const ELEVATIONS = [null, "1", "2", "3"];
+/** Content colours on their own filled containers. */
+const PAIRS = [
+  ["color-on-primary", "color-primary"],
+  ["color-on-primary-container", "color-primary-container"],
+  ["color-on-secondary", "color-secondary"],
+  ["color-on-secondary-container", "color-secondary-container"],
+  ["color-on-tertiary", "color-tertiary"],
+  ["color-on-error", "color-error"],
+  ["color-on-surface", "color-surface-variant"],
+  ["color-on-surface-muted", "color-surface-variant"],
+  ["color-inverse-on-surface", "color-inverse-surface"],
+  ["color-inverse-primary", "color-inverse-surface"],
+];
 const ACCENTS = [
   "",
   "[data-accent='amber-phosphor']",
@@ -230,33 +241,35 @@ for (const accent of ACCENTS) {
       }
     const colour = (name) =>
       parseColour(resolve(scope.get(`--md-sys-${name}`) ?? "", scope));
-    for (const [fgName, bgNames] of PAIRS) {
+    const check = (fgName, bg, where) => {
       const fg = colour(fgName);
-      if (!fg) {
+      if (!fg || !bg) {
         failures.push(
-          `cannot parse ${fgName} for contrast in ${mode}/${accentLabel}`,
+          `cannot parse ${fgName} on ${where} in ${mode}/${accentLabel}`,
         );
-        continue;
+        return;
       }
-      for (const bgName of bgNames) {
-        const bg = colour(bgName);
-        if (!bg) {
-          failures.push(
-            `cannot parse ${bgName} for contrast in ${mode}/${accentLabel}`,
-          );
-          continue;
+      const ratio = contrast(fg[3] < 1 ? composite(fg, bg) : fg, bg);
+      if (ratio < 4.5)
+        failures.push(
+          `contrast ${ratio.toFixed(2)}:1 < 4.5:1 for ${fgName} on ${where} in ${mode}/${accentLabel}`,
+        );
+    };
+    for (const surface of ["color-background", "color-surface"])
+      for (const level of ELEVATIONS) {
+        let bg = colour(surface);
+        if (bg && level) {
+          const tint = colour(`color-surface-elev-${level}`);
+          bg = tint ? [...composite(tint, bg), 1] : null;
         }
-        const ratio = contrast(fg[3] < 1 ? composite(fg, bg) : fg, bg);
-        if (ratio < 4.5) {
-          failures.push(
-            `contrast ${ratio.toFixed(2)}:1 < 4.5:1 for ${fgName} on ${bgName} in ${mode}/${accentLabel}`,
-          );
-        }
+        for (const fgName of ON_SURFACES)
+          check(fgName, bg, `${surface} elev ${level ?? 0}`);
+        if (Number(level ?? 0) <= ERROR_MAX_ELEVATION)
+          check("color-error", bg, `${surface} elev ${level ?? 0}`);
       }
-    }
+    for (const [fgName, bgName] of PAIRS) check(fgName, colour(bgName), bgName);
   }
 }
-
 if (failures.length > 0) {
   console.error(`verify-tokens: ${failures.length} failure(s)`);
   for (const f of failures) console.error(`  - ${f}`);
