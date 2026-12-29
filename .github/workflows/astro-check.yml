@@ -1,0 +1,46 @@
+name: Astro Check
+
+on:
+  push:
+    branches: ["**"]
+  # Manual trigger kept for debugging workflow changes.
+  workflow_dispatch:
+
+# Redundant check runs on rapid pushes to the same branch are skipped.
+concurrency:
+  group: astro-check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: pnpm astro check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # Version is read from package.json `packageManager` (pnpm@11.21.0),
+      # so CI always matches the pinned local pnpm.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          # Cache key is derived from the lockfile only — never from a
+          # previously uploaded store built against older dependencies.
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        run: pnpm astro check

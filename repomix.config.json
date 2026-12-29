@@ -10,7 +10,7 @@
     "removeEmptyLines": true,
     "compress": false,
     "topFilesLength": 3,
-    "showLineNumbers": true,
+    "showLineNumbers": false,
     "copyToClipboard": false,
     "git": {
       "sortByChanges": true,
@@ -34,7 +34,14 @@
       "data/**",
       ".github/**",
       "pnpm-lock.yaml",
-      "LICENSE"
+      "LICENSE",
+      ".gitignore",
+      "repomix.config.json",
+      "lefthook.yml",
+      ".prettierrc.json",
+      ".prettierignore",
+      "tsconfig.json",
+      "pnpm-workspace.yaml"
     ]
   },
   "security": {
