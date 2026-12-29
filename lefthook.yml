@@ -1,0 +1,13 @@
+#   Refer for explanation to following link: https://lefthook.dev/configuration/
+
+pre-commit:
+  commands:
+    format:
+      glob: "*.{astro,ts,tsx,js,mjs,css,md,json,yml,yaml,html,mdx}"
+      run: pnpm exec prettier --write {staged_files}
+      stage_fixed: true
+
+pre-push:
+  commands:
+    check:
+      run: pnpm run check

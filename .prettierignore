@@ -1,0 +1,14 @@
+# Generated output
+dist/
+.astro/
+.wrangler/
+
+# Dependencies
+node_modules/
+
+# Package manager lockfile
+pnpm-lock.yaml
+data/
+logs/
+.vscode/
+__pycache__/

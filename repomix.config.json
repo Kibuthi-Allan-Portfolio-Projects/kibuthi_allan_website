@@ -1,0 +1,43 @@
+{
+  "output": {
+    "filePath": "repomix-output-for-k_a_W-site.xml",
+    "style": "xml",
+    "parsableStyle": false,
+    "fileSummary": true,
+    "directoryStructure": true,
+    "files": true,
+    "removeComments": false,
+    "removeEmptyLines": true,
+    "compress": false,
+    "topFilesLength": 3,
+    "showLineNumbers": true,
+    "copyToClipboard": false,
+    "git": {
+      "sortByChanges": true,
+      "sortByChangesMaxCommits": 100,
+      "includeDiffs": true,
+      "includeLogs": true,
+      "includeLogsCount": 4
+    }
+  },
+  "include": [],
+  "ignore": {
+    "useGitignore": true,
+    "useDefaultPatterns": true,
+    "customPatterns": [
+      "CHANGELOG.md",
+      "README.md",
+      "AGENTS.md",
+      ".astro/**",
+      ".wrangler/**",
+      "dist/**",
+      "data/**",
+      ".github/**",
+      "pnpm-lock.yaml",
+      "LICENSE"
+    ]
+  },
+  "security": {
+    "enableSecurityCheck": true
+  }
+}

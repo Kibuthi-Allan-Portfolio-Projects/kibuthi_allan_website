@@ -22,3 +22,14 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+logs/
+gc.py
+**/git-history_*.md
+/data/*
+#> !/data/extra_data.txt
+*.py
+__pycache__/
+.wrangler/
+.dev.vars
+repomix-*
