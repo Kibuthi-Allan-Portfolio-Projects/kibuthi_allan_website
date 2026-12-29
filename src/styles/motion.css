@@ -1,0 +1,93 @@
+/*
+ * motion.css — token-driven motion primitives.
+ * Springs and presence helpers live in src/lib/motion (Phase 1: helpers here).
+ * Never overrides an OS reduced-motion preference upward.
+ */
+
+/* Fade presence */
+@keyframes md-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes md-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes md-slide-up {
+  from {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes md-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.md-presence-enter {
+  animation: md-fade-in var(--md-sys-motion-duration-medium)
+    var(--md-sys-motion-easing-standard) both;
+}
+
+.md-presence-enter-spring {
+  animation: md-slide-up var(--md-sys-motion-duration-long)
+    var(--md-sys-motion-easing-spring) both;
+}
+
+.md-presence-exit {
+  animation: md-fade-out var(--md-sys-motion-duration-short)
+    var(--md-sys-motion-easing-standard) both;
+}
+
+/* Blinking cursor — hero only, static when motion is reduced. */
+.md-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-inline-start: 0.15em;
+  vertical-align: text-bottom;
+  background-color: var(--md-sys-color-primary);
+  animation: md-cursor-blink 1s steps(1, end) infinite;
+}
+
+/* OS preference floor: honour it even when data-motion="full". */
+@media (prefers-reduced-motion: reduce) {
+  .md-cursor {
+    animation: none;
+  }
+
+  .md-presence-enter,
+  .md-presence-enter-spring,
+  .md-presence-exit {
+    animation-duration: 1ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

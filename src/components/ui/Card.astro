@@ -1,0 +1,28 @@
+---
+interface Props {
+  title?: string;
+  elevation?: 1 | 2 | 3;
+  interactive?: boolean;
+  class?: string;
+}
+const {
+  title,
+  elevation = 1,
+  interactive = false,
+  class: className,
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    "md-card",
+    elevation > 1 && `md-card--elev-${elevation}`,
+    interactive && "md-card--interactive",
+    className,
+  ]}
+>
+  {title && <h3 class="md-card__title">{title}</h3>}
+  <div class="md-card__body">
+    <slot />
+  </div>
+</div>

@@ -1,0 +1,22 @@
+---
+/** Bottom nav, 56dp, compact only. Items: Home, Projects, Blog, Contact. */
+const items = [
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Projects" },
+  { href: "/blog", label: "Blog" },
+  { href: "/contact", label: "Contact" },
+] as const;
+const current = Astro.url.pathname;
+---
+
+<nav class="md-bottom-nav" aria-label="Primary">
+  {items.map((item) => (
+    <a
+      class="md-bottom-nav__item"
+      href={item.href}
+      aria-current={current === item.href ? "page" : undefined}
+    >
+      {item.label}
+    </a>
+  ))}
+</nav>

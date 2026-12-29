@@ -1,0 +1,104 @@
+---
+/**
+ * Settings panel: mode, accent, font, shape, motion, CRT.
+ * Bottom sheet on compact, side sheet on medium, side panel on expanded
+ * (one .md-sheet element; CSS switches placement). Radios are real inputs;
+ * the .md-chip--selectable span is the visual.
+ */
+import {
+  ACCENT_OPTIONS,
+  CRT_OPTIONS,
+  DEFAULT_SETTINGS,
+  FONT_OPTIONS,
+  MODE_OPTIONS,
+  MOTION_OPTIONS,
+  SHAPE_OPTIONS,
+} from "../../config/theme";
+import type { ThemeSettings } from "../../types/theme";
+
+const groups: {
+  key: keyof ThemeSettings;
+  label: string;
+  options: readonly { value: string; label: string }[];
+}[] = [
+  { key: "mode", label: "Mode", options: MODE_OPTIONS },
+  { key: "accent", label: "Accent", options: ACCENT_OPTIONS },
+  { key: "font", label: "Font", options: FONT_OPTIONS },
+  { key: "shape", label: "Shape", options: SHAPE_OPTIONS },
+  { key: "motion", label: "Motion", options: MOTION_OPTIONS },
+  { key: "crt", label: "CRT effects", options: CRT_OPTIONS },
+];
+const defaults: ThemeSettings = DEFAULT_SETTINGS;
+---
+
+<button
+  type="button"
+  class="md-scrim"
+  id="settings-scrim"
+  hidden
+  aria-label="Close settings"
+  tabindex="-1"
+></button>
+<aside
+  class="md-sheet"
+  id="settings-panel"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="settings-title"
+>
+  <header class="md-sheet__header">
+    <h2 class="md-sheet__title" id="settings-title">
+      Settings
+    </h2>
+    <button
+      type="button"
+      class="md-sheet__close"
+      data-close-settings
+      aria-label="Close settings"
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5Z" />
+      </svg>
+    </button>
+  </header>
+  <div class="md-settings">
+    {groups.map((group) => (
+      <fieldset class="md-settings__group">
+        <legend class="md-settings__group-label">{group.label}</legend>
+        <div
+          class="md-settings__options"
+          role="radiogroup"
+          aria-label={group.label}
+        >
+          {group.options.map((option) => (
+            <label>
+              <input
+                class="md-settings__option"
+                type="radio"
+                name={`theme-${group.key}`}
+                data-setting-key={group.key}
+                value={option.value}
+                checked={defaults[group.key] === option.value}
+              />
+              <span class="md-chip md-chip--selectable">{option.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    <button
+      type="button"
+      class="md-button md-settings__reset"
+      data-variant="text"
+      data-reset-theme
+    >
+      Reset to defaults
+    </button>
+  </div>
+</aside>

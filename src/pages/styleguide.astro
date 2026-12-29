@@ -1,0 +1,146 @@
+---
+/**
+ * /styleguide — dev-only (Phase 1, draft-labelled). Shows every theme
+ * component and state across the current theme settings. Excluded from
+ * the sitemap by robots/noindex; remove or gate before release (Phase 3).
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/ui/Button.astro";
+import Card from "../components/ui/Card.astro";
+import Chip from "../components/ui/Chip.astro";
+import Badge from "../components/ui/Badge.astro";
+import DraftBadge from "../components/ui/DraftBadge.astro";
+import TextField from "../components/forms/TextField.astro";
+---
+
+<BaseLayout title="Styleguide — kibuthi_allan (draft)">
+  <section>
+    <h1>
+      ~/styleguide{" "}
+      <span aria-hidden="true" class="term-prompt__glyphs">
+        $
+      </span>{" "}
+      <span class="term-type">ls components</span>
+      <span class="md-cursor" aria-hidden="true"></span>
+    </h1>
+    <p>
+      <DraftBadge /> This page is a development-only draft surface.
+    </p>
+  </section>
+
+  <section aria-labelledby="sg-buttons">
+    <h2 class="term-prompt" id="sg-buttons">
+      <span class="term-prompt__path">~/styleguide</span>{" "}
+      <span class="term-prompt__glyphs" aria-hidden="true">
+        $
+      </span>{" "}
+      <span class="term-prompt__dollar" aria-hidden="true">
+        buttons
+      </span>{" "}
+      <span class="sr-only">Buttons</span>
+    </h2>
+    <div class="sg-row">
+      <Button variant="filled">Filled</Button>
+      <Button variant="tonal">Tonal</Button>
+      <Button variant="outlined">Outlined</Button>
+      <Button variant="text">Text</Button>
+      <Button variant="filled" disabled>
+        Disabled
+      </Button>
+    </div>
+  </section>
+
+  <section aria-labelledby="sg-cards">
+    <h2 class="term-prompt" id="sg-cards">
+      <span class="term-prompt__path">~/styleguide</span>{" "}
+      <span class="term-prompt__glyphs" aria-hidden="true">
+        $
+      </span>{" "}
+      <span class="term-prompt__dollar" aria-hidden="true">
+        cards
+      </span>{" "}
+      <span class="sr-only">Cards</span>
+    </h2>
+    <div class="sg-row">
+      <Card title="Elevation 1">Body copy on the base surface.</Card>
+      <Card title="Elevation 2" elevation={2}>
+        Raised card.
+      </Card>
+      <Card title="Elevation 3" elevation={3}>
+        Highest rest card.
+      </Card>
+    </div>
+  </section>
+
+  <section aria-labelledby="sg-chips-badges">
+    <h2 class="term-prompt" id="sg-chips-badges">
+      <span class="term-prompt__path">~/styleguide</span>{" "}
+      <span class="term-prompt__glyphs" aria-hidden="true">
+        $
+      </span>{" "}
+      <span class="term-prompt__dollar" aria-hidden="true">
+        chips badges
+      </span>{" "}
+      <span class="sr-only">Chips and badges</span>
+    </h2>
+    <div class="sg-row">
+      <Chip label="chip" />
+      <Chip label="selected" selected />
+      <Chip label="outlined" outlined />
+      <Chip label="interactive" interactive />
+      <span class="term-tag">flutter</span>
+      <Badge label="badge" variant="primary" />
+      <Badge label="warn" variant="error" />
+      <DraftBadge />
+    </div>
+  </section>
+
+  <section aria-labelledby="sg-fields">
+    <h2 class="term-prompt" id="sg-fields">
+      <span class="term-prompt__path">~/styleguide</span>{" "}
+      <span class="term-prompt__glyphs" aria-hidden="true">
+        $
+      </span>{" "}
+      <span class="term-prompt__dollar" aria-hidden="true">
+        text-fields
+      </span>{" "}
+      <span class="sr-only">Text fields</span>
+    </h2>
+    <form class="sg-fields">
+      <TextField name="demo" label="Demo field" required />
+      <TextField
+        name="demo-error"
+        label="Error state"
+        error="Required field."
+      />
+    </form>
+  </section>
+
+  <style>
+    /* Placement-only utilities below; identity lives in component classes. */
+    .sg-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-block: 1rem;
+    }
+    .sg-fields {
+      display: grid;
+      gap: 1rem;
+      max-inline-size: 24rem;
+      margin-block: 1rem;
+    }
+    .sr-only {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    section {
+      margin-block: 2rem;
+    }
+  </style>
+</BaseLayout>

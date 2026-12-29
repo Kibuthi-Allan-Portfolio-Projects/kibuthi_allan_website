@@ -1,0 +1,49 @@
+/* .md-card — elevated surface, elevation overlay model (Guide table). */
+.md-card {
+  padding: 1rem;
+  background-color: var(--md-sys-color-surface);
+  background-image: linear-gradient(
+    var(--md-sys-color-surface-elev-1),
+    var(--md-sys-color-surface-elev-1)
+  );
+  border-radius: var(--md-sys-shape-medium);
+  color: var(--md-sys-color-on-surface);
+}
+
+.md-card--elev-2 {
+  background-image: linear-gradient(
+    var(--md-sys-color-surface-elev-2),
+    var(--md-sys-color-surface-elev-2)
+  );
+  box-shadow: var(--md-sys-shadow-1);
+}
+
+.md-card--elev-3 {
+  background-image: linear-gradient(
+    var(--md-sys-color-surface-elev-3),
+    var(--md-sys-color-surface-elev-3)
+  );
+  box-shadow: var(--md-sys-shadow-2);
+}
+
+.md-card__title {
+  margin-bottom: 0.5rem;
+  font: var(--md-sys-type-title);
+  color: var(--md-sys-color-on-surface-strong);
+}
+
+.md-card__body {
+  font: var(--md-sys-type-body);
+}
+
+/* Interactive card hover is an enhancement only — no functionality locked behind it. */
+@media (hover: hover) {
+  .md-card--interactive {
+    transition: box-shadow var(--md-sys-motion-duration-short)
+      var(--md-sys-motion-easing-standard);
+  }
+
+  .md-card--interactive:hover {
+    box-shadow: var(--md-sys-shadow-2);
+  }
+}

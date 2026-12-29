@@ -1,0 +1,88 @@
+---
+import { Font } from "astro:assets";
+import { ALLOWED_VALUES, DEFAULT_SETTINGS, STORAGE_KEY } from "../config/theme";
+import AppHeader from "../components/layout/AppHeader.astro";
+import AppBottomNav from "../components/layout/AppBottomNav.astro";
+import SettingsPanel from "../components/overlays/SettingsPanel.astro";
+import "../styles/app.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Allan Kibuthi — portfolio" } = Astro.props;
+
+// The inline head script is generated from the same config constants the
+// runtime controller uses, so the allowed-value lists have one source.
+const themeBootstrap = `
+try {
+  var allowed = ${JSON.stringify(ALLOWED_VALUES)};
+  var defaults = ${JSON.stringify(DEFAULT_SETTINGS)};
+  var s = Object.assign({}, defaults);
+  try {
+    var raw = localStorage.getItem(${JSON.stringify(STORAGE_KEY)});
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        for (var k in allowed) {
+          if (typeof parsed[k] === "string" && allowed[k].indexOf(parsed[k]) !== -1) s[k] = parsed[k];
+        }
+      }
+    }
+  } catch (e) {}
+  var mode = s.mode;
+  if (mode === "system") {
+    mode = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  }
+  var d = document.documentElement;
+  d.dataset.mode = mode;
+  d.dataset.storedMode = s.mode;
+  d.dataset.accent = s.accent;
+  d.dataset.font = s.font;
+  d.dataset.shape = s.shape;
+  d.dataset.motion = s.motion;
+  d.dataset.crt = s.crt;
+} catch (e) {}
+`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title}</title>
+    <Font cssVariable="--font-jetbrains-mono" preload />
+    <Font cssVariable="--font-roboto" preload />
+    <script is:inline set:html={themeBootstrap} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <AppHeader />
+    <main id="main">
+      <slot />
+    </main>
+    <AppBottomNav />
+    <SettingsPanel />
+    <div class="md-crt-overlay" aria-hidden="true"></div>
+    <script>
+      // Module scripts run once per page load and re-run on view transitions.
+      import { initTheme } from "../lib/theme/apply-theme";
+      import { initSettingsPanel } from "../lib/overlays/settings-panel";
+
+      initTheme();
+      initSettingsPanel();
+      document.addEventListener("astro:after-swap", () => {
+        initTheme();
+        initSettingsPanel();
+      });
+    </script>
+  </body>
+</html>

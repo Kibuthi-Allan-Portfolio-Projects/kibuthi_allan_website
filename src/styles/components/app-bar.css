@@ -1,0 +1,39 @@
+/* .md-app-bar — 56dp top app bar. Compact: compact variant; medium+: full. */
+.md-app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  block-size: var(--md-comp-app-bar-height);
+  background-color: var(--md-sys-color-surface);
+  background-image: linear-gradient(
+    var(--md-sys-color-surface-elev-2),
+    var(--md-sys-color-surface-elev-2)
+  );
+  border-radius: var(--md-sys-shape-medium);
+}
+
+.md-app-bar__title {
+  margin-inline-end: auto;
+  font: var(--md-sys-type-title);
+  color: var(--md-sys-color-on-surface-strong);
+}
+
+.md-app-bar__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--md-comp-button-touch);
+  block-size: var(--md-comp-button-touch);
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+}
+
+.md-app-bar__action:hover {
+  background-color: var(--md-sys-color-surface-variant);
+}

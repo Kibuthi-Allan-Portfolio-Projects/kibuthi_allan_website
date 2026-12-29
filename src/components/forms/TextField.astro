@@ -1,0 +1,31 @@
+---
+interface Props {
+  name: string;
+  label: string;
+  type?: "text" | "email" | "url";
+  required?: boolean;
+  error?: string;
+}
+const { name, label, type = "text", required = false, error } = Astro.props;
+const id = `field-${name}`;
+---
+
+<div class="md-text-field">
+  <label class="md-text-field__label" for={id}>
+    {label}
+  </label>
+  <input
+    class="md-text-field__input"
+    id={id}
+    name={name}
+    type={type}
+    required={required}
+    aria-invalid={error ? "true" : undefined}
+    aria-describedby={error ? `${id}-error` : undefined}
+  />
+  {error && (
+    <p class="md-text-field__error" id={`${id}-error`}>
+      {error}
+    </p>
+  )}
+</div>
