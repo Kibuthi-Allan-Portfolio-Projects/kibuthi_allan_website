@@ -27,6 +27,9 @@ logs/
 gc.py
 **/git-history_*.md
 /data/*
+!/data/docs/
+/data/docs/*
+!/data/docs/DECISIONS.md
 #> !/data/extra_data.txt
 *.py
 __pycache__/

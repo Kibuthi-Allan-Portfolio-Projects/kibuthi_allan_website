@@ -18,7 +18,7 @@ export function getStaticPaths() {
 
 <BaseLayout title="Styleguide — kibuthi_allan (draft)" noindex>
   <section>
-    <h1>
+    <h1 class="sg-title">
       <span class="sr-only">Styleguide</span>
       <span aria-hidden="true">
         ~/styleguide <span class="term-prompt__glyphs">$</span>{" "}
@@ -207,6 +207,16 @@ export function getStaticPaths() {
     }
     section {
       margin-block: 2rem;
+    }
+    .sg-title {
+      font: var(--md-sys-type-headline);
+      white-space: nowrap;
+    }
+
+    /* term-type is an overflow:hidden inline-block; its default bottom baseline
+       pushed the line box taller. Top-align keeps the heading to one 32px line. */
+    .sg-title .term-type {
+      vertical-align: top;
     }
   </style>
 </BaseLayout>
