@@ -35,7 +35,6 @@
       ".github/**",
       "pnpm-lock.yaml",
       "LICENSE",
-      ".gitignore",
       "repomix.config.json",
       "lefthook.yml",
       ".prettierrc.json",
