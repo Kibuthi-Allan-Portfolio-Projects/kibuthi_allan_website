@@ -9,11 +9,29 @@ import Card from "../components/ui/Card.astro";
 import Chip from "../components/ui/Chip.astro";
 import Badge from "../components/ui/Badge.astro";
 import DraftBadge from "../components/ui/DraftBadge.astro";
+import Fab from "../components/ui/Fab.astro";
 import TextField from "../components/forms/TextField.astro";
 import Panel from "../components/overlays/Panel.astro";
+
 export function getStaticPaths() {
   return import.meta.env.DEV ? [{ params: { styleguide: "styleguide" } }] : [];
 }
+
+/** Every named type slot, so a missing or ad-hoc size is visible here. */
+const TYPE_SLOTS = [
+  "display",
+  "headline",
+  "title",
+  "title-medium",
+  "title-small",
+  "body",
+  "body-medium",
+  "body-small",
+  "label",
+  "label-medium",
+  "label-small",
+  "code",
+] as const;
 ---
 
 <BaseLayout title="Styleguide — kibuthi_allan (draft)" noindex>
@@ -34,13 +52,16 @@ export function getStaticPaths() {
   <section aria-labelledby="sg-buttons">
     <h2 class="term-prompt" id="sg-buttons">
       <span class="term-prompt__path" aria-hidden="true">
-        ~/styleguide
+        {" "}
+        ~/styleguide{" "}
       </span>{" "}
       <span class="term-prompt__glyphs" aria-hidden="true">
-        $
+        {" "}
+        ${" "}
       </span>{" "}
       <span class="term-prompt__dollar" aria-hidden="true">
-        buttons
+        {" "}
+        buttons{" "}
       </span>{" "}
       <span class="sr-only">Buttons</span>
     </h2>
@@ -58,13 +79,16 @@ export function getStaticPaths() {
   <section aria-labelledby="sg-cards">
     <h2 class="term-prompt" id="sg-cards">
       <span class="term-prompt__path" aria-hidden="true">
-        ~/styleguide
+        {" "}
+        ~/styleguide{" "}
       </span>{" "}
       <span class="term-prompt__glyphs" aria-hidden="true">
-        $
+        {" "}
+        ${" "}
       </span>{" "}
       <span class="term-prompt__dollar" aria-hidden="true">
-        cards
+        {" "}
+        cards{" "}
       </span>{" "}
       <span class="sr-only">Cards</span>
     </h2>
@@ -82,10 +106,12 @@ export function getStaticPaths() {
   <section aria-labelledby="sg-chips-badges">
     <h2 class="term-prompt" id="sg-chips-badges">
       <span class="term-prompt__path" aria-hidden="true">
-        ~/styleguide
+        {" "}
+        ~/styleguide{" "}
       </span>{" "}
       <span class="term-prompt__glyphs" aria-hidden="true">
-        $
+        {" "}
+        ${" "}
       </span>{" "}
       <span class="term-prompt__dollar" aria-hidden="true">
         chips badges
@@ -109,13 +135,16 @@ export function getStaticPaths() {
   <section aria-labelledby="sg-fields">
     <h2 class="term-prompt" id="sg-fields">
       <span class="term-prompt__path" aria-hidden="true">
-        ~/styleguide
+        {" "}
+        ~/styleguide{" "}
       </span>{" "}
       <span class="term-prompt__glyphs" aria-hidden="true">
-        $
+        {" "}
+        ${" "}
       </span>{" "}
       <span class="term-prompt__dollar" aria-hidden="true">
-        text-fields
+        {" "}
+        text-fields{" "}
       </span>{" "}
       <span class="sr-only">Text fields</span>
     </h2>
@@ -123,17 +152,92 @@ export function getStaticPaths() {
       <TextField name="demo" label="Demo field" required />
       <TextField
         name="demo-error"
-        label="Error state"
+        label="Error state (tab into it: focus ring + error underline)"
         error="Required field."
       />
       <TextField name="demo-disabled" label="Disabled" disabled />
     </form>
   </section>
 
+  <section aria-labelledby="sg-type">
+    <h2 class="term-prompt" id="sg-type">
+      <span class="term-prompt__path" aria-hidden="true">
+        {" "}
+        ~/styleguide{" "}
+      </span>{" "}
+      <span class="term-prompt__glyphs" aria-hidden="true">
+        {" "}
+        ${" "}
+      </span>{" "}
+      <span class="term-prompt__dollar" aria-hidden="true">
+        {" "}
+        type{" "}
+      </span>{" "}
+      <span class="sr-only">Type slots</span>
+    </h2>
+    <ul class="sg-type">
+      {TYPE_SLOTS.map((slot) => (
+        <li style={`font: var(--md-sys-type-${slot})`}>{slot}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="sg-layout">
+    <h2 class="term-prompt" id="sg-layout">
+      <span class="term-prompt__path" aria-hidden="true">
+        {" "}
+        ~/styleguide{" "}
+      </span>{" "}
+      <span class="term-prompt__glyphs" aria-hidden="true">
+        {" "}
+        ${" "}
+      </span>{" "}
+      <span class="term-prompt__dollar" aria-hidden="true">
+        layout prose
+      </span>{" "}
+      <span class="sr-only">Layout grid and prose</span>
+    </h2>
+    <div class="md-grid sg-gap">
+      <Card title="1 / 2 / 3 columns">md-grid: compact, medium, expanded.</Card>
+      <Card title="Cell two">Cells share the container width.</Card>
+      <Card title="Cell three">Resize to check the switch points.</Card>
+    </div>
+    <div class="md-prose">
+      <h2>Prose heading</h2>
+      <p>
+        Body copy with a <a href="#sg-layout">link</a> and{" "}
+        <code>inline code</code>. Prose carries blog posts and project pages.
+      </p>
+      <h3>Lists and quote</h3>
+      <ul>
+        <li>First item</li>
+        <li>Second item</li>
+      </ul>
+      <blockquote>A quote, set off with the primary colour.</blockquote>
+      <pre><code>const slot = "title-medium";</code></pre>
+    </div>
+  </section>
+
   <section aria-labelledby="sg-overlays">
     <h2 class="term-prompt" id="sg-overlays">
-      Panel, toast and FAB
+      <span class="term-prompt__path" aria-hidden="true">
+        {" "}
+        ~/styleguide{" "}
+      </span>{" "}
+      <span class="term-prompt__glyphs" aria-hidden="true">
+        {" "}
+        ${" "}
+      </span>{" "}
+      <span class="term-prompt__dollar" aria-hidden="true">
+        {" "}
+        overlays fab{" "}
+      </span>{" "}
+      <span class="sr-only">Panel, toast and FAB</span>
     </h2>
+    <p>
+      The round button at the corner is a live FAB: click it, or any toast
+      button, and the FAB lifts clear of the toast on compact widths.
+    </p>
     <div class="sg-row">
       <button
         type="button"
@@ -153,15 +257,10 @@ export function getStaticPaths() {
           Toast: {tone}
         </button>
       ))}
-      <button
-        type="button"
-        class="md-fab md-fab--static"
-        aria-label="Get in touch (sample)"
-      >
-        +
-      </button>
     </div>
   </section>
+
+  <Fab label="Sample action (draft)" />
 
   <Panel id="sg-panel" title="Sample panel">
     <p>Sample content. Drag the handle down on a phone to dismiss.</p>
@@ -180,6 +279,11 @@ export function getStaticPaths() {
         const tone = el.dataset.toast as ToastTone;
         toast({ message: `Sample ${tone} toast`, tone });
       });
+    document
+      .querySelector(".md-fab:not(.md-fab--static)")
+      ?.addEventListener("click", () =>
+        toast({ message: "The FAB lifts while a toast shows" }),
+      );
   </script>
 
   <style>
@@ -195,6 +299,16 @@ export function getStaticPaths() {
       display: grid;
       gap: 1rem;
       max-inline-size: 24rem;
+      margin-block: 1rem;
+    }
+    .sg-type {
+      display: grid;
+      gap: 0.5rem;
+      margin-block: 1rem;
+      padding: 0;
+      list-style: none;
+    }
+    .sg-gap {
       margin-block: 1rem;
     }
     .sr-only {

@@ -3,7 +3,7 @@
   position: fixed;
   inset-inline: 0;
   bottom: 0;
-  z-index: 10;
+  z-index: var(--md-comp-z-bottom-nav);
   display: flex;
   block-size: calc(
     var(--md-comp-bottom-nav-height) + env(safe-area-inset-bottom)
@@ -42,8 +42,7 @@
   }
 }
 .md-bottom-nav__draft {
-  font: var(--md-sys-type-label-medium);
-  font-size: 0.625rem;
+  font: var(--md-sys-type-label-small);
   text-transform: uppercase;
   color: var(--md-sys-color-secondary);
 }

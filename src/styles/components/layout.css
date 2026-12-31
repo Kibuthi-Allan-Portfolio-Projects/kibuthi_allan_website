@@ -1,0 +1,22 @@
+/* Page primitives: container and the 1 / 2 / 3 column grid (spec section 5). */
+.md-container {
+  inline-size: 100%;
+  max-inline-size: var(--md-comp-container-max);
+  margin-inline: auto;
+}
+.md-grid {
+  display: grid;
+  gap: var(--md-comp-grid-gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (width >= 37.5rem) {
+  .md-grid {
+    gap: var(--md-comp-grid-gap-medium);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (width >= 52.5625rem) {
+  .md-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

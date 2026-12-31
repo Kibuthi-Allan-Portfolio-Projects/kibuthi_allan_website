@@ -1,5 +1,6 @@
 /* .md-button: 36dp visual height inside a 48dp touch target, no pill.
-   The fill is painted on ::before so the visual box stays 36dp. */
+   The fill is painted on ::before so the visual box stays 36dp.
+   The FAB lives in fab.css. */
 .md-button {
   --_fill: none;
   --_ring: none;
@@ -66,27 +67,4 @@
   --_fill: var(--md-sys-color-surface-variant);
   --_ring: none;
   color: var(--md-sys-color-on-surface);
-}
-/* Circular FAB, 56dp, metallic — hero rule and FAB only get the gradient. */
-.md-fab {
-  position: fixed;
-  inset-inline-end: 1rem;
-  bottom: calc(
-    var(--md-comp-bottom-nav-height) + 1rem + env(safe-area-inset-bottom)
-  );
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: var(--md-comp-fab-size);
-  block-size: var(--md-comp-fab-size);
-  border: none;
-  border-radius: 50%;
-  background: var(--md-sys-gradient-metal);
-  color: var(--md-sys-gradient-metal-ink);
-  cursor: pointer;
-  box-shadow: var(--md-sys-shadow-fab);
-}
-/* Styleguide specimen: same look, in the flow. */
-.md-fab--static {
-  position: static;
 }

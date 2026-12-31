@@ -1,7 +1,7 @@
 {
   "name": "kibuthi_allan_website",
   "type": "module",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=22.23.4",
@@ -9,12 +9,15 @@
   },
   "packageManager": "pnpm@12.31.0",
   "scripts": {
+    "prepare": "lefthook install",
     "astro": "astro",
     "dev": "astro dev",
-    "build": "pnpm run format:check && pnpm run check && astro build",
+    "build": "pnpm run format:check && pnpm run check && astro build && pnpm run verify",
     "build:analyze": "astro build --timings",
     "preview": "astro preview",
     "check": "astro check",
+    "verify": "pnpm run verify:dist && pnpm run verify:tokens",
+    "verify:dist": "node scripts/verify-dist.mjs",
     "verify:tokens": "node scripts/verify-tokens.mjs",
     "clean": "rm -rf dist node_modules && echo \"Cleaned up dist and node_modules directories at $(date).\"",
     "reset": "pnpm run clean && pnpm install && pnpm run check",

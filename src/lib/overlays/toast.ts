@@ -2,6 +2,7 @@
 import { animate } from "motion";
 import { enter, exit } from "../motion/presence";
 import { SPRINGS } from "../motion/springs";
+
 export type ToastTone = "info" | "success" | "error";
 export interface ToastOptions {
   message: string;
@@ -10,6 +11,10 @@ export interface ToastOptions {
 }
 const DURATION_MS = 5000;
 const SWIPE_PX = 80;
+/** Written to <html> while a toast shows; fab.css lifts the FAB by it. */
+const OFFSET_VAR = "--md-runtime-toast-offset";
+/** Space kept between the toast and the FAB above it. */
+const OFFSET_GAP_PX = 8;
 const ICONS: Record<ToastTone, string> = {
   info: "i",
   success: "✓",
@@ -17,6 +22,13 @@ const ICONS: Record<ToastTone, string> = {
 };
 const queue: ToastOptions[] = [];
 let showing = false;
+
+function setToastOffset(px: number): void {
+  document.documentElement.style.setProperty(OFFSET_VAR, `${px}px`);
+}
+function clearToastOffset(): void {
+  document.documentElement.style.removeProperty(OFFSET_VAR);
+}
 function button(label: string, onClick: () => void): HTMLButtonElement {
   const el = document.createElement("button");
   el.type = "button";
@@ -60,6 +72,8 @@ function next(): void {
     await exit(el);
     el.remove();
     showing = false;
+    // Keep the FAB lifted when another toast follows straight away.
+    if (queue.length === 0) clearToastOffset();
     next();
   };
   const pause = () => window.clearTimeout(timer);
@@ -81,6 +95,7 @@ function next(): void {
   el.addEventListener("pointerleave", resume);
   el.addEventListener("focusin", pause);
   el.addEventListener("focusout", resume);
+
   // Horizontal swipe to dismiss.
   let startX: number | null = null;
   el.addEventListener("pointerdown", (event) => {
@@ -107,6 +122,8 @@ function next(): void {
   el.addEventListener("pointerup", release);
   el.addEventListener("pointercancel", release);
   region.append(el);
+  // Measured once in the DOM; transforms from enter() do not change it.
+  setToastOffset(el.offsetHeight + OFFSET_GAP_PX);
   void enter(el);
   resume();
 }

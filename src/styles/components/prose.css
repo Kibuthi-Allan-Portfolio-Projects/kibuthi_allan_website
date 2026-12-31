@@ -1,0 +1,88 @@
+/*
+ * .md-prose: long-form content (blog posts, project detail pages).
+ * Named type slots only; spacing on the 8dp grid. Preflight strips list
+ * styles and table borders, so they are restored here.
+ */
+.md-prose {
+  max-inline-size: var(--md-comp-content-max);
+  font: var(--md-sys-type-body);
+  color: var(--md-sys-color-on-surface);
+}
+.md-prose > * + * {
+  margin-block-start: 1rem;
+}
+.md-prose :is(h2, h3, h4) {
+  margin-block-start: 2rem;
+  color: var(--md-sys-color-on-surface-strong);
+}
+.md-prose h2 {
+  font: var(--md-sys-type-headline);
+}
+.md-prose h3 {
+  font: var(--md-sys-type-title);
+}
+.md-prose h4 {
+  font: var(--md-sys-type-title-medium);
+}
+.md-prose :is(h2, h3, h4) + * {
+  margin-block-start: 0.5rem;
+}
+.md-prose a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.md-prose :is(ul, ol) {
+  padding-inline-start: 1.5rem;
+}
+.md-prose ul {
+  list-style: disc;
+}
+.md-prose ol {
+  list-style: decimal;
+}
+.md-prose li + li {
+  margin-block-start: 0.25rem;
+}
+.md-prose li::marker {
+  color: var(--md-sys-color-primary);
+}
+.md-prose blockquote {
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-surface-muted);
+}
+.md-prose :not(pre) > code {
+  padding: 0.125rem 0.25rem;
+  border-radius: var(--md-sys-shape-small);
+  background-color: var(--md-sys-color-surface-variant);
+}
+.md-prose pre {
+  padding: 1rem;
+  border-radius: var(--md-sys-shape-small);
+  background-color: var(--md-sys-color-surface-variant);
+  overflow-x: auto;
+  tab-size: 2;
+}
+.md-prose hr {
+  block-size: 1px;
+  border: none;
+  background-color: var(--md-sys-color-divider);
+}
+.md-prose img {
+  block-size: auto;
+  border-radius: var(--md-sys-shape-small);
+}
+.md-prose table {
+  display: block;
+  inline-size: 100%;
+  overflow-x: auto;
+}
+.md-prose :is(th, td) {
+  padding: 0.5rem 0.75rem;
+  border-block-end: 1px solid var(--md-sys-color-divider);
+  text-align: start;
+}
+.md-prose th {
+  font: var(--md-sys-type-label);
+  color: var(--md-sys-color-on-surface-strong);
+}

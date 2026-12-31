@@ -47,3 +47,72 @@ Each entry: what was decided, why, and where it lives. Entries marked
 - **Where:** `src/styles/tokens.css`, `--md-ref-elevation-*`.
 - **Light theme:** Unchanged. Its steps are 4%, 6% and 8% black.
 - **Check:** Contrast guard runs at every elevation, with the new values.
+
+## 6. Accent presets also re-point secondary and tertiary
+
+- **Decision:** Amber Phosphor uses Ice Cyan as secondary and Candy Mint as
+  tertiary. Ice Cyan uses Candy Mint as tertiary. In light mode, each accent
+  also swaps `surface-variant` to its own 50 step.
+- **Why:** With amber primary and secondary both `amber-300`, links, focus ring,
+  selected chips and the tonal button were indistinguishable. Light mode kept
+  mint-tinted fields under the other accents.
+- **Rule:** A dark accent block also applies in light mode, so each property it
+  sets must be set again in its light block.
+- **Where:** `src/styles/themes.css`, accent preset blocks.
+- **Check:** The guard merges the dark accent block, then the light block, as
+  the cascade does.
+
+## 7. Outline roles are component boundaries and must reach 3:1
+
+- **Decision:** Dark outline is 40% white (strong 60%). Light outline is 50%
+  black (strong 60%). New `--md-sys-color-divider` (12%, the Guide's value) is
+  decorative only.
+- **Why:** The old 24% and 22% gave about 2.1:1 and 1.7:1. Outlined chips and
+  the text-field underline are component boundaries (WCAG 1.4.11).
+- **Where:** `src/styles/themes.css`; text-field underline in
+  `src/styles/components/text-field.css`.
+- **Check:** 3:1 for outline, outline-strong, secondary (focus ring), primary
+  and error on every surface and elevation; outline, primary and error on
+  `surface-variant`.
+
+## 8. Ice Cyan gradient ink is `ice-950`
+
+- **Decision:** New `--md-ref-palette-ice-950` (`#00202a`) is the ink on the
+  Ice Cyan gradient.
+- **Why:** `ice-900` on the `ice-500` stop is 3.65:1, below 4.5:1 for the
+  14px button label.
+- **Where:** `src/styles/tokens.css`, `src/styles/themes.css`.
+- **Check:** Ink contrast against every stop of the metal gradient, in every
+  theme.
+
+## 9. FAB position, z-index scale and toast offset
+
+- **Decision:** The FAB is `Fab.astro` with its CSS in `fab.css`. On compact it
+  rests above the bottom nav and lifts by `--md-runtime-toast-offset`, which
+  `toast.ts` writes while a toast shows. From medium it sits in the corner
+  (toasts are bottom-left there). Z-index values are tokens: app bar and bottom
+  nav 10, FAB 20, toaster 30, CRT 50.
+- **Why:** The FAB used the bottom-nav offset at every width and a compact toast
+  covered it. The Guide lists z-index as a token category.
+- **Left as is:** The skip link keeps its literal `z-index: 100` in `base.css`.
+- **Where:** `src/components/ui/Fab.astro`, `src/styles/components/fab.css`,
+  `src/lib/overlays/toast.ts`, `src/styles/tokens.css`.
+
+## 10. Tailwind's default type and shadow scales are removed
+
+- **Decision:** `--text-*`, `--font-weight-*`, `--leading-*`, `--tracking-*`
+  and the shadow namespaces are reset in `@theme inline`. Type and elevation
+  come from tokens only. Layout (`.md-container`, `.md-grid`) and long-form
+  (`.md-prose`) primitives were added, plus the Guide's remaining type slots.
+- **Why:** `text-xl` or `shadow-lg` could bypass the tokens.
+- **Where:** `src/styles/app.css`, `src/styles/components/layout.css` and
+  `prose.css`, `src/styles/themes.css`.
+- **Check:** The guard flags those utilities in `class` attributes of `.astro`
+  files.
+
+## 11. The build runs the guards
+
+- **Decision:** `pnpm run build` ends with `verify` (`verify:dist` and
+  `verify:tokens`). Lefthook runs the token guard on commit and the full build
+  on push.
+- **Where:** `package.json`, `lefthook.yml`, `scripts/verify-dist.mjs`.

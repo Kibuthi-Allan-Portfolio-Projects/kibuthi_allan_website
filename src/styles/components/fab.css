@@ -1,0 +1,85 @@
+/*
+ * .md-fab: circular 56dp, metallic (hero rule, primary button and FAB are the
+ * only users of the gradient). Compact: above the bottom nav, and above a
+ * visible toast (toast.ts writes --md-runtime-toast-offset). Medium and up:
+ * the nav is gone and toasts sit bottom-left, so it rests in the corner.
+ * Motion is CSS only: individual transform properties keep the offset and the
+ * press scale independent.
+ */
+.md-fab {
+  position: fixed;
+  z-index: var(--md-comp-z-fab);
+  inset-inline-end: max(
+    var(--md-comp-margin-compact),
+    env(safe-area-inset-right)
+  );
+  bottom: calc(
+    var(--md-comp-bottom-nav-height) + var(--md-comp-margin-compact) +
+      env(safe-area-inset-bottom)
+  );
+  translate: 0 calc(var(--md-runtime-toast-offset) * -1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--md-comp-fab-size);
+  block-size: var(--md-comp-fab-size);
+  border: none;
+  border-radius: 50%;
+  background: var(--md-sys-gradient-metal);
+  color: var(--md-sys-gradient-metal-ink);
+  box-shadow: var(--md-sys-shadow-fab);
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    translate var(--md-sys-motion-duration-medium)
+      var(--md-sys-motion-easing-spring),
+    scale var(--md-sys-motion-duration-short)
+      var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short)
+      var(--md-sys-motion-easing-standard),
+    filter var(--md-sys-motion-duration-short)
+      var(--md-sys-motion-easing-standard);
+}
+@media (hover: hover) {
+  .md-fab:hover {
+    box-shadow: var(--md-sys-shadow-fab-hover);
+    filter: brightness(1.08);
+  }
+}
+.md-fab:active {
+  scale: 0.94;
+  box-shadow: var(--md-sys-shadow-fab-pressed);
+  filter: brightness(0.92);
+}
+@media (width >= 37.5rem) {
+  .md-fab {
+    inset-inline-end: max(
+      var(--md-comp-margin-medium),
+      env(safe-area-inset-right)
+    );
+    bottom: calc(var(--md-comp-margin-medium) + env(safe-area-inset-bottom));
+    translate: none;
+  }
+}
+
+/* Styleguide specimen: same look, in the flow. */
+.md-fab--static {
+  position: static;
+  translate: none;
+}
+
+/* Keep the last content clear of a fixed FAB (and the nav on compact). */
+body:has(.md-fab:not(.md-fab--static)) main {
+  padding-bottom: calc(
+    var(--md-comp-bottom-nav-height) + var(--md-comp-fab-size) +
+      (2 * var(--md-comp-margin-compact)) + env(safe-area-inset-bottom)
+  );
+}
+@media (width >= 37.5rem) {
+  body:has(.md-fab:not(.md-fab--static)) main {
+    padding-bottom: calc(
+      var(--md-comp-fab-size) + (2 * var(--md-comp-margin-medium))
+    );
+  }
+}
