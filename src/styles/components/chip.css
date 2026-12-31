@@ -22,6 +22,11 @@
 button.md-chip {
   border: none;
   cursor: pointer;
+  transition: scale var(--md-sys-motion-duration-short)
+    var(--md-sys-motion-easing-spring);
+}
+button.md-chip:active {
+  scale: var(--md-sys-press-scale);
 }
 button.md-chip:focus-visible {
   outline: var(--md-comp-focus-ring);

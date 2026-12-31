@@ -103,6 +103,103 @@ const TYPE_SLOTS = [
     </div>
   </section>
 
+  <section aria-labelledby="sg-motion">
+    <h2 class="term-prompt" id="sg-motion">
+      <span class="term-prompt__path" aria-hidden="true">
+        {" "}
+        ~/styleguide{" "}
+      </span>{" "}
+      <span class="term-prompt__glyphs" aria-hidden="true">
+        {" "}
+        ${" "}
+      </span>{" "}
+      <span class="term-prompt__dollar" aria-hidden="true">
+        {" "}
+        motion{" "}
+      </span>{" "}
+      <span class="sr-only">Motion</span>
+    </h2>
+    <div class="sg-row">
+      <button
+        type="button"
+        class="md-button"
+        data-variant="tonal"
+        id="sg-grow-trigger"
+      >
+        Grow a card from here
+      </button>
+    </div>
+    <div id="sg-grow-detail" class="md-card sg-grow-detail" hidden>
+      <p class="md-card__title">Grown detail</p>
+      <p class="md-card__body">
+        Grew from the trigger with <code>growFrom</code>. Closing shrinks it
+        back onto the trigger. Interrupt it mid-flight: it continues from where
+        it is instead of jumping.
+      </p>
+      <button
+        type="button"
+        class="md-button"
+        data-variant="text"
+        id="sg-grow-close"
+      >
+        Shrink back
+      </button>
+    </div>
+    <div
+      class="sg-row"
+      id="sg-filter"
+      role="group"
+      aria-label="Filter demo cards"
+    >
+      <button
+        type="button"
+        class="md-chip md-chip--outlined"
+        aria-pressed="true"
+        data-filter="all"
+      >
+        all
+      </button>
+      <button
+        type="button"
+        class="md-chip md-chip--outlined"
+        aria-pressed="false"
+        data-filter="alpha"
+      >
+        alpha
+      </button>
+      <button
+        type="button"
+        class="md-chip md-chip--outlined"
+        aria-pressed="false"
+        data-filter="beta"
+      >
+        beta
+      </button>
+      <button
+        type="button"
+        class="md-chip md-chip--outlined"
+        aria-pressed="false"
+        data-filter="gamma"
+      >
+        gamma
+      </button>
+    </div>
+    <div class="sg-row" id="sg-flip-grid">
+      <div class="md-card" data-topic="alpha">
+        <p class="md-card__title">Alpha</p>
+        <p class="md-card__body">Stays on alpha and all.</p>
+      </div>
+      <div class="md-card" data-topic="beta">
+        <p class="md-card__title">Beta</p>
+        <p class="md-card__body">Stays on beta and all.</p>
+      </div>
+      <div class="md-card" data-topic="gamma">
+        <p class="md-card__title">Gamma</p>
+        <p class="md-card__body">Stays on gamma and all.</p>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="sg-chips-badges">
     <h2 class="term-prompt" id="sg-chips-badges">
       <span class="term-prompt__path" aria-hidden="true">
@@ -271,6 +368,7 @@ const TYPE_SLOTS = [
     // router swap, so freshly swapped DOM is wired each time.
     import { initPanel } from "../lib/overlays/panel";
     import { toast, type ToastTone } from "../lib/overlays/toast";
+    import { growFrom, shrinkTo, flipList } from "../lib/motion/flip";
 
     document.addEventListener("astro:page-load", () => {
       const panel = document.getElementById("sg-panel");
@@ -287,6 +385,51 @@ const TYPE_SLOTS = [
         ?.addEventListener("click", () =>
           toast({ message: "The FAB lifts while a toast shows" }),
         );
+      const detail = document.getElementById("sg-grow-detail");
+      const growTrigger = document.getElementById("sg-grow-trigger");
+      const growClose = document.getElementById("sg-grow-close");
+      if (detail instanceof HTMLElement && growTrigger && growClose) {
+        growTrigger.addEventListener("click", () => {
+          if (!detail.hidden) return;
+          detail.hidden = false;
+          growFrom(detail, growTrigger);
+        });
+        growClose.addEventListener("click", async () => {
+          if (detail.hidden) return;
+          await shrinkTo(detail, growTrigger);
+          detail.hidden = true;
+        });
+      }
+      const grid = document.getElementById("sg-flip-grid");
+      if (grid instanceof HTMLElement) {
+        const originals = new Map<string, HTMLElement>();
+        for (const el of grid.querySelectorAll<HTMLElement>("[data-topic]"))
+          originals.set(
+            el.dataset.topic ?? "",
+            el.cloneNode(true) as HTMLElement,
+          );
+        for (const chip of document.querySelectorAll<HTMLElement>(
+          "#sg-filter [data-filter]",
+        ))
+          chip.addEventListener("click", () => {
+            const topic = chip.dataset.filter ?? "all";
+            flipList(grid, () => {
+              for (const el of [...grid.children] as HTMLElement[])
+                if (el.dataset.topic !== topic && topic !== "all")
+                  el.dataset.flipExit = "";
+              for (const [t, el] of originals)
+                if (
+                  (t === topic || topic === "all") &&
+                  !grid.querySelector(`[data-topic="${t}"]`)
+                )
+                  grid.append(el.cloneNode(true) as HTMLElement);
+            });
+            for (const c of document.querySelectorAll(
+              "#sg-filter [data-filter]",
+            ))
+              c.setAttribute("aria-pressed", String(c === chip));
+          });
+      }
     });
   </script>
 
@@ -313,6 +456,10 @@ const TYPE_SLOTS = [
       list-style: none;
     }
     .sg-gap {
+      margin-block: 1rem;
+    }
+    .sg-grow-detail {
+      max-inline-size: 24rem;
       margin-block: 1rem;
     }
     .sr-only {

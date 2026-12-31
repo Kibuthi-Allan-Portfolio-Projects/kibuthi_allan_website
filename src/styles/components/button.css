@@ -22,6 +22,8 @@
   text-decoration: none;
   cursor: pointer;
   touch-action: manipulation;
+  transition: scale var(--md-sys-motion-duration-short)
+    var(--md-sys-motion-easing-spring);
 }
 .md-button::before {
   content: "";
@@ -52,6 +54,9 @@
 }
 .md-button[data-variant="text"]:hover {
   --_fill: var(--md-sys-color-surface-variant);
+}
+.md-button:active {
+  scale: var(--md-sys-press-scale);
 }
 .md-button:active::before {
   filter: brightness(0.92);

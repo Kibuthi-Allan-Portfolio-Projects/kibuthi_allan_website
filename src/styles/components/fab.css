@@ -34,8 +34,7 @@
   transition:
     translate var(--md-sys-motion-duration-medium)
       var(--md-sys-motion-easing-spring),
-    scale var(--md-sys-motion-duration-short)
-      var(--md-sys-motion-easing-standard),
+    scale var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-spring),
     box-shadow var(--md-sys-motion-duration-short)
       var(--md-sys-motion-easing-standard),
     filter var(--md-sys-motion-duration-short)
@@ -48,7 +47,7 @@
   }
 }
 .md-fab:active {
-  scale: 0.94;
+  scale: var(--md-sys-press-scale-fab);
   box-shadow: var(--md-sys-shadow-fab-pressed);
   filter: brightness(0.92);
 }
@@ -62,13 +61,11 @@
     translate: none;
   }
 }
-
 /* Styleguide specimen: same look, in the flow. */
 .md-fab--static {
   position: static;
   translate: none;
 }
-
 /* Keep the last content clear of a fixed FAB (and the nav on compact). */
 body:has(.md-fab:not(.md-fab--static)) main {
   padding-bottom: calc(

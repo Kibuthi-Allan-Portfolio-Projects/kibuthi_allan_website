@@ -32,12 +32,19 @@
 .md-card__body {
   font: var(--md-sys-type-body);
 }
-/* Interactive card hover is an enhancement only — no functionality locked behind it. */
+/* Interactive card hover is an enhancement only — no functionality locked
+   behind it. Press feedback applies on touch too, so it lives outside the
+   hover query. */
+.md-card--interactive {
+  transition:
+    box-shadow var(--md-sys-motion-duration-short)
+      var(--md-sys-motion-easing-standard),
+    scale var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-spring);
+}
+.md-card--interactive:active {
+  scale: var(--md-sys-press-scale);
+}
 @media (hover: hover) {
-  .md-card--interactive {
-    transition: box-shadow var(--md-sys-motion-duration-short)
-      var(--md-sys-motion-easing-standard);
-  }
   .md-card--interactive:hover {
     box-shadow: var(--md-sys-shadow-2);
   }

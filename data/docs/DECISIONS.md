@@ -116,3 +116,31 @@ Each entry: what was decided, why, and where it lives. Entries marked
   `verify:tokens`). Lefthook runs the token guard on commit and the full build
   on push.
 - **Where:** `package.json`, `lefthook.yml`, `scripts/verify-dist.mjs`.
+
+## 12. Press feedback is a token; FLIP helpers live in `flip.ts`
+
+- **Decision:** `--md-sys-press-scale` (0.97) and
+  `--md-sys-press-scale-fab` (0.94) are tokens in `themes.css`; both are
+  forced to 1 under `[data-motion="reduced"]` and under the OS
+  reduced-motion floor in `motion.css`. `:active` applies the token on
+  `.md-button`, `button.md-chip` and `.md-card--interactive`; the FAB keeps
+  its own token instead of the former `0.94` literal. The FLIP helpers
+  `growFrom`, `shrinkTo` and `flipList` live in `src/lib/motion/flip.ts`:
+  the gentle spring for grow/shrink, the snappy spring for list reflow,
+  `enter`/`exit` for list additions and removals.
+- **Why:** Spec section 6 requires press feedback and grow-into /
+  grow-out-of. Tokens keep Reduced motion a single switch instead of a rule
+  per component; the card's press feedback works on touch, so it sits
+  outside the hover query.
+- **Deviation (smallest safe):** "Keep velocity when interrupted" is
+  implemented as positional continuity — a running animation is stopped and
+  the next one starts from the element's current transform. The `motion`
+  package does not expose spring velocity on `stop()`, so a true velocity
+  hand-off is not reachable without replacing the animation engine. Visually
+  the difference shows only as a restart of the spring from the current
+  position, never a jump.
+- **Where:** `src/styles/themes.css`, `src/styles/motion.css`,
+  `src/styles/components/{button,chip,card,fab}.css`,
+  `src/lib/motion/flip.ts`.
+- **Check:** Both tokens are in `REQUIRED_SYS`; a missing press token fails
+  `verify:tokens`.

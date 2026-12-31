@@ -18,7 +18,6 @@ import { join, relative } from "node:path";
 const ROOT = new URL("..", import.meta.url).pathname;
 const TOKEN_FILES = ["src/styles/tokens.css", "src/styles/themes.css"];
 const failures = [];
-
 /* ---------- 1-3, 8: source scan ---------- */
 const colourPattern = /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/;
 const arbitraryPattern = /[\w-]+-\[[^\]]+\]/;
@@ -62,11 +61,9 @@ for (const file of walk(join(ROOT, "src"))) {
       );
   });
 }
-
 /* ---------- parse themes.css + tokens.css into var maps ---------- */
 const tokensCss = readFileSync(join(ROOT, "src/styles/tokens.css"), "utf8");
 const themesCss = readFileSync(join(ROOT, "src/styles/themes.css"), "utf8");
-
 /** Split CSS into [selector, body] blocks (flat file, no nesting). */
 function parseBlocks(cssRaw) {
   const css = cssRaw.replace(/\/\*[\s\S]*?\*\//g, "");
@@ -110,7 +107,6 @@ function themeScope(selectors) {
   }
   return scope;
 }
-
 /* ---------- 4: required sys tokens in every mode theme ---------- */
 const REQUIRED_SYS = [
   "color-primary",
@@ -166,8 +162,9 @@ const REQUIRED_SYS = [
   "motion-easing-standard",
   "motion-easing-emphasized",
   "motion-easing-spring",
+  "press-scale",
+  "press-scale-fab",
 ];
-
 // A renamed or missing block must fail, never silently fall back to dark.
 const selectors = new Set(parseBlocks(themesCss).map(([sel]) => sel));
 for (const sel of [
@@ -192,7 +189,6 @@ for (const token of REQUIRED_SYS) {
       failures.push(`unresolvable sys token ${name} in ${label} theme`);
   }
 }
-
 /* ---------- 5-7: contrast ---------- */
 function parseColour(raw) {
   const v = raw.trim();
@@ -224,7 +220,6 @@ function contrast(fg, bg) {
   const l2 = luminance(bg);
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
-
 /** Text roles that sit on page surfaces, including elevated ones. */
 const ON_SURFACES = [
   "color-on-surface",
@@ -322,7 +317,6 @@ for (const accent of ACCENTS) {
     for (const [fgName, bgName] of PAIRS) check(fgName, colour(bgName), bgName);
     for (const [fgName, bgName] of UI_PAIRS)
       check(fgName, colour(bgName), bgName, 3);
-
     /* Ink on every stop of the metal gradient (primary button, FAB). */
     const ink = colour("gradient-metal-ink");
     const gradient = resolve(scope.get("--md-sys-gradient-metal") ?? "", scope);

@@ -25,6 +25,10 @@
 }
 /* OS preference floor: honour it even when data-motion="full". */
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --md-sys-press-scale: 1;
+    --md-sys-press-scale-fab: 1;
+  }
   .md-cursor {
     animation: none;
   }

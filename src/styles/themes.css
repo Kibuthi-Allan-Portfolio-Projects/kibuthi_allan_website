@@ -6,7 +6,6 @@
  */
 :root {
   color-scheme: dark;
-
   /* Colour roles — dark, candy-mint default */
   --md-sys-color-primary: var(--md-ref-palette-mint-300);
   --md-sys-color-on-primary: var(--md-ref-palette-mint-950);
@@ -35,20 +34,16 @@
   --md-sys-color-outline-strong: rgba(255, 255, 255, 0.6);
   --md-sys-color-divider: rgba(255, 255, 255, 0.12);
   --md-sys-color-scrim: rgba(0, 0, 0, 0.6);
-
   /* Snackbar uses the inverse surface */
   --md-sys-color-inverse-surface: var(--md-ref-palette-neutral-87);
   --md-sys-color-inverse-on-surface: var(--md-ref-palette-neutral-6);
   --md-sys-color-inverse-primary: var(--md-ref-palette-mint-800);
-
   /* Metallic finish */
   --md-sys-gradient-metal: var(--md-comp-gradient-metal-dark);
   --md-sys-gradient-metal-ink: var(--md-comp-gradient-metal-dark-ink);
-
   /* Typography */
   --md-sys-font-body: var(--font-roboto), system-ui, sans-serif;
   --md-sys-font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-
   /* Named type slots (rem) */
   --md-sys-type-display: 400 2.25rem / 1.22 var(--md-sys-font-mono);
   --md-sys-type-headline: 400 1.5rem / 1.33 var(--md-sys-font-mono);
@@ -62,12 +57,10 @@
   --md-sys-type-label-medium: 500 0.75rem / 1.33 var(--md-sys-font-mono);
   --md-sys-type-label-small: 500 0.6875rem / 1.45 var(--md-sys-font-mono);
   --md-sys-type-code: 400 0.875rem / 1.43 var(--md-sys-font-mono);
-
   /* Shape (Material preset default: 2/4/8dp) */
   --md-sys-shape-small: var(--md-ref-shape-extra-small);
   --md-sys-shape-medium: var(--md-ref-shape-small);
   --md-sys-shape-large: var(--md-ref-shape-medium);
-
   /* Motion */
   --md-sys-motion-duration-short: var(--md-ref-motion-duration-short);
   --md-sys-motion-duration-medium: var(--md-ref-motion-duration-medium);
@@ -75,7 +68,9 @@
   --md-sys-motion-easing-standard: var(--md-ref-motion-easing-standard);
   --md-sys-motion-easing-emphasized: var(--md-ref-motion-easing-emphasized);
   --md-sys-motion-easing-spring: var(--md-ref-motion-easing-spring);
-
+  /* Press feedback (state-layer scale, spec section 6) */
+  --md-sys-press-scale: 0.97;
+  --md-sys-press-scale-fab: 0.94;
   /* Shadows & overlays */
   --md-sys-shadow-1: var(--md-ref-shadow-1);
   --md-sys-shadow-2: var(--md-ref-shadow-2);
@@ -87,11 +82,9 @@
   --md-sys-shadow-panel: var(--md-ref-shadow-panel);
   --md-sys-crt-scanline: var(--md-ref-crt-scanline);
   --md-sys-crt-vignette: var(--md-ref-crt-vignette);
-
   /* CRT accent layer strength (off) */
   --md-sys-crt-opacity: 0;
 }
-
 /* ---------------- Light mode ---------------- */
 [data-mode="light"] {
   color-scheme: light;
@@ -126,9 +119,7 @@
   --md-sys-gradient-metal: var(--md-comp-gradient-metal-light);
   --md-sys-gradient-metal-ink: var(--md-comp-gradient-metal-light-ink);
 }
-
 /* ---------------- Accent presets ---------------- */
-
 /* Each accent re-points the roles that change; everything cascades.
    A dark accent block also applies in light mode, so every property it sets
    MUST be set again in its [data-mode="light"] block (verify-tokens models
@@ -208,14 +199,11 @@
   --md-sys-color-on-tertiary: var(--md-ref-palette-neutral-100);
   --md-sys-color-surface-variant: var(--md-ref-palette-ice-50);
 }
-
 /* ---------------- Font presets ---------------- */
 [data-font="all-mono"] {
   --md-sys-font-body: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
-
 /* ---------------- Shape presets ---------------- */
-
 /* "Soft" is a deliberate, logged exception to the Guide's 2dp rule. */
 [data-shape="square"] {
   --md-sys-shape-small: var(--md-ref-shape-none);
@@ -227,9 +215,7 @@
   --md-sys-shape-medium: var(--md-ref-shape-medium);
   --md-sys-shape-large: var(--md-ref-shape-12);
 }
-
 /* ---------------- Motion presets ---------------- */
-
 /* Full is default. Reduced shortens durations and kills non-essential motion.
    An OS reduced-motion preference is never overridden upward (see motion.css). */
 [data-motion="reduced"] {
@@ -238,8 +224,10 @@
   --md-sys-motion-duration-long: 1ms;
   --md-sys-motion-easing-emphasized: linear;
   --md-sys-motion-easing-spring: linear;
+  /* Nothing scales on press */
+  --md-sys-press-scale: 1;
+  --md-sys-press-scale-fab: 1;
 }
-
 /* ---------------- CRT accent ---------------- */
 [data-crt="on"] {
   --md-sys-crt-opacity: 1;
