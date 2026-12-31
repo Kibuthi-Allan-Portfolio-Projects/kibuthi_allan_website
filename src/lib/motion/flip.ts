@@ -13,8 +13,9 @@
  * (flipList leaves moved children in place; enter/exit already fade).
  */
 import { animate } from "motion";
-import { SPRINGS, prefersReducedMotion } from "./springs";
+
 import { enter, exit } from "./presence";
+import { prefersReducedMotion, SPRINGS } from "./springs";
 
 const FADE = { duration: 0.1 } as const;
 
@@ -32,7 +33,7 @@ function stopRunning(el: HTMLElement): void {
 }
 
 /** Run an animation, replacing any in-flight one on the same element. */
-function run(
+async function run(
   el: HTMLElement,
   keyframes: Parameters<typeof animate>[1],
   options: Parameters<typeof animate>[2],
@@ -40,9 +41,11 @@ function run(
   stopRunning(el);
   const controls = animate(el, keyframes, options);
   running.set(el, controls);
-  return controls.finished.then(() => {
+  try {
+    await controls.finished;
+  } finally {
     if (running.get(el) === controls) running.delete(el);
-  });
+  }
 }
 
 /** Current translate and scale from the computed transform matrix. */
