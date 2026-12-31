@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import { Font } from "astro:assets";
 import { ALLOWED_VALUES, DEFAULT_SETTINGS, STORAGE_KEY } from "../config/theme";
 import AppHeader from "../components/layout/AppHeader.astro";
@@ -21,6 +22,8 @@ const {
 
 // The inline head script is generated from the same config constants the
 // runtime controller uses, so the allowed-value lists have one source.
+// It only runs on a full page load; client-side navigations keep the
+// theme state alive via the astro:before-swap handler further down.
 const themeBootstrap = `
 try {
   var allowed = ${JSON.stringify(ALLOWED_VALUES)};
@@ -64,6 +67,7 @@ try {
     <link rel="icon" href="/favicon.ico" />
     {noindex && <meta name="robots" content="noindex" />}
     <title>{title}</title>
+    <ClientRouter />
     <!-- Preload only the weights visible above the fold. -->
     <Font cssVariable="--font-jetbrains-mono" preload={[{ weight: "400" }]} />
     <Font cssVariable="--font-roboto" preload={[{ weight: "400" }]} />
@@ -80,16 +84,58 @@ try {
     </main>
     <AppBottomNav />
     <SettingsPanel />
-    <Toaster />
+    <!-- Persisted so a queued toast survives client-side navigation. -->
+    <Toaster transition:persist="toaster" />
     <div class="md-crt-overlay" aria-hidden="true"></div>
     <script>
-      // Runs once per page load; after-swap covers client-side navigation.
+      // The <ClientRouter /> document swap resets <html> attributes, open
+      // dialogs and per-page init. This script is a bundled module: it runs
+      // once per full page load, so the handlers below live for the session
+      // and re-initialise whatever each swap installs.
+      import type { TransitionBeforeSwapEvent } from "astro:transitions/client";
       import { initTheme } from "../lib/theme/apply-theme";
       import { initSettingsPanel } from "../lib/overlays/settings-panel";
 
-      initTheme();
-      initSettingsPanel();
-      document.addEventListener("astro:after-swap", () => {
+      const THEME_ATTRS = [
+        "data-mode",
+        "data-stored-mode",
+        "data-accent",
+        "data-font",
+        "data-shape",
+        "data-motion",
+        "data-crt",
+      ] as const;
+
+      // Carry the live theme state and the runtime inline style (it holds
+      // --md-runtime-toast-offset) onto the incoming document, or the swap
+      // resets them and the page flashes to defaults.
+      document.addEventListener("astro:before-swap", (event) => {
+        // Astro augments the event with the incoming document.
+        const { newDocument } = event as TransitionBeforeSwapEvent;
+
+        const from = document.documentElement;
+        const to = newDocument.documentElement;
+        for (const attr of THEME_ATTRS) {
+          const value = from.getAttribute(attr);
+          if (value === null) to.removeAttribute(attr);
+          else to.setAttribute(attr, value);
+        }
+        const style = from.getAttribute("style");
+        if (style === null) to.removeAttribute("style");
+        else to.setAttribute("style", style);
+      });
+
+      // Close any open panel before a navigation starts; a modal dialog
+      // left open across the swap stays trapped in the old document.
+      document.addEventListener("astro:before-preparation", () => {
+        document
+          .querySelectorAll<HTMLDialogElement>("dialog.md-panel[open]")
+          .forEach((panel) => panel.close());
+      });
+
+      // Per-page init: page-load fires on the first load and after every
+      // swap, which is what the old astro:after-swap listener covered.
+      document.addEventListener("astro:page-load", () => {
         initTheme();
         initSettingsPanel();
       });

@@ -6,7 +6,8 @@
  * <head> script (generated from the same config constants), because the
  * inline script must run before first paint and cannot import modules.
  * The inline copy is minimal; this module is the full controller used by
- * the settings panel and re-applied on `astro:after-swap`.
+ * the settings panel and re-applied on `astro:page-load` (first load and
+ * after every client-router swap).
  */
 import {
   ALLOWED_VALUES,

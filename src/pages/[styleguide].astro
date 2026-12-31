@@ -267,23 +267,27 @@ const TYPE_SLOTS = [
   </Panel>
 
   <script>
+    // Per-page init: page-load fires on first load and after every client
+    // router swap, so freshly swapped DOM is wired each time.
     import { initPanel } from "../lib/overlays/panel";
     import { toast, type ToastTone } from "../lib/overlays/toast";
 
-    const panel = document.getElementById("sg-panel");
-    const trigger = document.getElementById("sg-panel-open");
-    if (panel instanceof HTMLDialogElement && trigger)
-      initPanel(panel, trigger);
-    for (const el of document.querySelectorAll<HTMLElement>("[data-toast]"))
-      el.addEventListener("click", () => {
-        const tone = el.dataset.toast as ToastTone;
-        toast({ message: `Sample ${tone} toast`, tone });
-      });
-    document
-      .querySelector(".md-fab:not(.md-fab--static)")
-      ?.addEventListener("click", () =>
-        toast({ message: "The FAB lifts while a toast shows" }),
-      );
+    document.addEventListener("astro:page-load", () => {
+      const panel = document.getElementById("sg-panel");
+      const trigger = document.getElementById("sg-panel-open");
+      if (panel instanceof HTMLDialogElement && trigger)
+        initPanel(panel, trigger);
+      for (const el of document.querySelectorAll<HTMLElement>("[data-toast]"))
+        el.addEventListener("click", () => {
+          const tone = el.dataset.toast as ToastTone;
+          toast({ message: `Sample ${tone} toast`, tone });
+        });
+      document
+        .querySelector(".md-fab:not(.md-fab--static)")
+        ?.addEventListener("click", () =>
+          toast({ message: "The FAB lifts while a toast shows" }),
+        );
+    });
   </script>
 
   <style>

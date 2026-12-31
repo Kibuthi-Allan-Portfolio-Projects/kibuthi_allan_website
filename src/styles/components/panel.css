@@ -35,6 +35,19 @@
 .md-panel[data-visible]::backdrop {
   opacity: 1;
 }
+/* Starting style for the ::backdrop fade-in: without it the scrim pops
+   because showModal() and data-visible land in the same frame. */
+@starting-style {
+  .md-panel[data-visible]::backdrop {
+    opacity: 0;
+  }
+}
+/* A modal dialog makes the page inert, but the page itself can still
+   scroll behind the backdrop; lock it while any panel is open. */
+html:has(dialog.md-panel[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
 .md-panel__top {
   flex: none;
   padding-inline: 1rem;
