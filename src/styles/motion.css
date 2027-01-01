@@ -1,0 +1,50 @@
+/*
+ * motion.css — token-driven motion primitives.
+ * Springs and presence helpers live in src/lib/motion.
+ * Never overrides an OS reduced-motion preference upward.
+ */
+@keyframes md-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Blinking cursor — hero only, static when motion is reduced. */
+.md-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-inline-start: 0.15em;
+  vertical-align: text-bottom;
+  background-color: var(--md-sys-color-primary);
+  animation: md-cursor-blink 1s steps(1, end) infinite;
+}
+/* OS preference floor: honour it even when data-motion="full". */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --md-sys-press-scale: 1;
+    --md-sys-press-scale-fab: 1;
+  }
+  .md-cursor {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+/* The in-app "Reduced" setting stops the same things. */
+[data-motion="reduced"] .md-cursor,
+[data-motion="reduced"] .term-type {
+  animation: none;
+}
+[data-motion="reduced"] {
+  scroll-behavior: auto;
+}

@@ -1,0 +1,33 @@
+---
+/** Circular 56dp FAB (the Guide excludes extended FABs). Renders a link when
+ *  `href` is set, otherwise a button. `label` is required: the icon is
+ *  decorative, so the label is the only accessible name.
+ *  `static` renders in the flow (styleguide specimen). */
+interface Props {
+  label: string;
+  href?: string;
+  static?: boolean;
+  class?: string;
+}
+const { label, href, static: inFlow = false, class: className } = Astro.props;
+const Tag = href ? "a" : "button";
+---
+
+<Tag
+  class:list={["md-fab", inFlow && "md-fab--static", className]}
+  href={href}
+  type={href ? undefined : "button"}
+  aria-label={label}
+>
+  <slot>
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2Z" />
+    </svg>
+  </slot>
+</Tag>

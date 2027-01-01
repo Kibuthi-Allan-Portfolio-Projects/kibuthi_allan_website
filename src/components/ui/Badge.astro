@@ -1,0 +1,9 @@
+---
+interface Props {
+  label: string;
+  variant?: "primary" | "neutral" | "error";
+}
+const { label, variant = "neutral" } = Astro.props;
+---
+
+<span class:list={["md-badge", `md-badge--${variant}`]}>{label}</span>

@@ -1,0 +1,48 @@
+/* .md-text-field — filled Material text field on the 8dp grid.
+   The resting underline (outline role, 3:1) is the field boundary: the fill
+   alone is only ~1.2:1 against the page. */
+.md-text-field {
+  display: grid;
+  gap: 0.25rem;
+}
+.md-text-field__label {
+  font: var(--md-sys-type-label-medium);
+  color: var(--md-sys-color-on-surface-muted);
+}
+.md-text-field__input {
+  min-height: var(--md-comp-text-field-height);
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: var(--md-sys-shape-small) var(--md-sys-shape-small) 0 0;
+  background-color: var(--md-sys-color-surface-variant);
+  box-shadow: inset 0 -1px 0 0 var(--md-sys-color-outline);
+  color: var(--md-sys-color-on-surface);
+}
+.md-text-field__input:hover {
+  background-image: linear-gradient(
+    var(--md-sys-color-surface-elev-1),
+    var(--md-sys-color-surface-elev-1)
+  );
+  box-shadow: inset 0 -1px 0 0 var(--md-sys-color-outline-strong);
+}
+.md-text-field__input:focus-visible {
+  outline: none;
+  box-shadow: inset 0 -2px 0 0 var(--md-sys-color-primary);
+}
+.md-text-field__input[aria-invalid="true"] {
+  box-shadow: inset 0 -2px 0 0 var(--md-sys-color-error);
+}
+/* An invalid field keeps its error underline when focused, so the focus ring
+   is the focus cue (the underline alone would not change). */
+.md-text-field__input[aria-invalid="true"]:focus-visible {
+  outline: var(--md-comp-focus-ring);
+  outline-offset: var(--md-comp-focus-offset);
+}
+.md-text-field__input:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+.md-text-field__error {
+  font: var(--md-sys-type-label);
+  color: var(--md-sys-color-error);
+}

@@ -1,0 +1,491 @@
+---
+/**
+ * /styleguide: development only. getStaticPaths() returns nothing in a
+ * production build, so the page is neither emitted nor listed in the sitemap.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/ui/Button.astro";
+import Card from "../components/ui/Card.astro";
+import Chip from "../components/ui/Chip.astro";
+import Badge from "../components/ui/Badge.astro";
+import DraftBadge from "../components/ui/DraftBadge.astro";
+import Fab from "../components/ui/Fab.astro";
+import TextField from "../components/forms/TextField.astro";
+import Panel from "../components/overlays/Panel.astro";
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { styleguide: "styleguide" } }] : [];
+}
+
+/** Every named type slot, so a missing or ad-hoc size is visible here. */
+const TYPE_SLOTS = [
+  "display",
+  "headline",
+  "title",
+  "title-medium",
+  "title-small",
+  "body",
+  "body-medium",
+  "body-small",
+  "label",
+  "label-medium",
+  "label-small",
+  "code",
+] as const;
+---
+
+<BaseLayout title="Styleguide — kibuthi_allan (draft)" noindex>
+  <section>
+    <h1 class="sg-title">
+      <span class="sr-only">Styleguide</span>
+      <span aria-hidden="true">
+        ~/styleguide <span class="term-prompt__glyphs">$</span>{" "}
+        <span class="term-type">ls</span>
+      </span>
+      <span class="md-cursor" aria-hidden="true"></span>
+    </h1>
+    <p>
+      <DraftBadge /> This page is a development-only draft surface.
+    </p>
+  </section>
+
+  <section aria-labelledby="sg-buttons">
+    <h2 class="term-prompt" id="sg-buttons">
+      <span class="term-prompt__path" aria-hidden="true">
+        {" "}
+        ~/styleguide{" "}
+      </span>{" "}
+      <span class="term-prompt__glyphs" aria-hidden="true">
+        {" "}
+        ${" "}
+      </span>{" "}
+      <span class="term-prompt__dollar" aria-hidden="true">
+        {" "}
+        buttons{" "}
+      </span>{" "}
+      <span class="sr-only">Buttons</span>
+    </h2>
+    <div class="sg-row">
+      <Button variant="filled">Filled</Button>
+      <Button variant="tonal">Tonal</Button>
+      <Button variant="outlined">Outlined</Button>
+      <Button variant="text">Text</Button>
+      <Button variant="filled" disabled>
+        Disabled
+      </Button>
+    </div>
+  </section>
+
+  <section aria-labelledby="sg-cards">
+    <h2 class="term-prompt" id="sg-cards">
+      <span class="term-prompt__path" aria-hidden="true">
+        {" "}
+        ~/styleguide{" "}
+      </span>{" "}
+      <span class="term-prompt__glyphs" aria-hidden="true">
+        {" "}
+        ${" "}
+      </span>{" "}
+      <span class="term-prompt__dollar" aria-hidden="true">
+        {" "}
+        cards{" "}
+      </span>{" "}
+      <span class="sr-only">Cards</span>
+    </h2>
+    <div class="sg-row">
+      <Card title="Elevation 1">Body copy on the base surface.</Card>
+      <Card title="Elevation 2" elevation={2}>
+        Raised card.
+      </Card>
+      <Card title="Elevation 3" elevation={3}>
+        Highest rest card.
+      </Card>
+    </div>
+  </section>
+
+  <section aria-labelledby="sg-motion">
+    <h2 class="term-prompt" id="sg-motion">
+      <span class="term-prompt__path" aria-hidden="true">
+        {" "}
+        ~/styleguide{" "}
+      </span>{" "}
+      <span class="term-prompt__glyphs" aria-hidden="true">
+        {" "}
+        ${" "}
+      </span>{" "}
+      <span class="term-prompt__dollar" aria-hidden="true">
+        {" "}
+        motion{" "}
+      </span>{" "}
+      <span class="sr-only">Motion</span>
+    </h2>
+    <div class="sg-row">
+      <button
+        type="button"
+        class="md-button"
+        data-variant="tonal"
+        id="sg-grow-trigger"
+      >
+        Grow a card from here
+      </button>
+    </div>
+    <div id="sg-grow-detail" class="md-card sg-grow-detail" hidden>
+      <p class="md-card__title">Grown detail</p>
+      <p class="md-card__body">
+        Grew from the trigger with <code>growFrom</code>. Closing shrinks it
+        back onto the trigger. Interrupt it mid-flight: it continues from where
+        it is instead of jumping.
+      </p>
+      <button
+        type="button"
+        class="md-button"
+        data-variant="text"
+        id="sg-grow-close"
+      >
+        Shrink back
+      </button>
+    </div>
+    <div
+      class="sg-row"
+      id="sg-filter"
+      role="group"
+      aria-label="Filter demo cards"
+    >
+      <button
+        type="button"
+        class="md-chip md-chip--outlined"
+        aria-pressed="true"
+        data-filter="all"
+      >
+        all
+      </button>
+      <button
+        type="button"
+        class="md-chip md-chip--outlined"
+        aria-pressed="false"
+        data-filter="alpha"
+      >
+        alpha
+      </button>
+      <button
+        type="button"
+        class="md-chip md-chip--outlined"
+        aria-pressed="false"
+        data-filter="beta"
+      >
+        beta
+      </button>
+      <button
+        type="button"
+        class="md-chip md-chip--outlined"
+        aria-pressed="false"
+        data-filter="gamma"
+      >
+        gamma
+      </button>
+    </div>
+    <div class="sg-row" id="sg-flip-grid">
+      <div class="md-card" data-topic="alpha">
+        <p class="md-card__title">Alpha</p>
+        <p class="md-card__body">Stays on alpha and all.</p>
+      </div>
+      <div class="md-card" data-topic="beta">
+        <p class="md-card__title">Beta</p>
+        <p class="md-card__body">Stays on beta and all.</p>
+      </div>
+      <div class="md-card" data-topic="gamma">
+        <p class="md-card__title">Gamma</p>
+        <p class="md-card__body">Stays on gamma and all.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sg-chips-badges">
+    <h2 class="term-prompt" id="sg-chips-badges">
+      <span class="term-prompt__path" aria-hidden="true">
+        {" "}
+        ~/styleguide{" "}
+      </span>{" "}
+      <span class="term-prompt__glyphs" aria-hidden="true">
+        {" "}
+        ${" "}
+      </span>{" "}
+      <span class="term-prompt__dollar" aria-hidden="true">
+        chips badges
+      </span>{" "}
+      <span class="sr-only">Chips and badges</span>
+    </h2>
+    <div class="sg-row">
+      <Chip label="chip" />
+      <Chip label="selected" selected />
+      <Chip label="outlined" outlined />
+      <Chip label="interactive" interactive />
+      <span class="term-tag">flutter</span>
+      <Badge label="badge" variant="primary" />
+      <Badge label="warn" variant="error" />
+      <Badge label="neutral" />
+      <DraftBadge status="sample" />
+      <DraftBadge />
+    </div>
+  </section>
+
+  <section aria-labelledby="sg-fields">
+    <h2 class="term-prompt" id="sg-fields">
+      <span class="term-prompt__path" aria-hidden="true">
+        {" "}
+        ~/styleguide{" "}
+      </span>{" "}
+      <span class="term-prompt__glyphs" aria-hidden="true">
+        {" "}
+        ${" "}
+      </span>{" "}
+      <span class="term-prompt__dollar" aria-hidden="true">
+        {" "}
+        text-fields{" "}
+      </span>{" "}
+      <span class="sr-only">Text fields</span>
+    </h2>
+    <form class="sg-fields">
+      <TextField name="demo" label="Demo field" required />
+      <TextField
+        name="demo-error"
+        label="Error state (tab into it: focus ring + error underline)"
+        error="Required field."
+      />
+      <TextField name="demo-disabled" label="Disabled" disabled />
+    </form>
+  </section>
+
+  <section aria-labelledby="sg-type">
+    <h2 class="term-prompt" id="sg-type">
+      <span class="term-prompt__path" aria-hidden="true">
+        {" "}
+        ~/styleguide{" "}
+      </span>{" "}
+      <span class="term-prompt__glyphs" aria-hidden="true">
+        {" "}
+        ${" "}
+      </span>{" "}
+      <span class="term-prompt__dollar" aria-hidden="true">
+        {" "}
+        type{" "}
+      </span>{" "}
+      <span class="sr-only">Type slots</span>
+    </h2>
+    <ul class="sg-type">
+      {TYPE_SLOTS.map((slot) => (
+        <li style={`font: var(--md-sys-type-${slot})`}>{slot}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="sg-layout">
+    <h2 class="term-prompt" id="sg-layout">
+      <span class="term-prompt__path" aria-hidden="true">
+        {" "}
+        ~/styleguide{" "}
+      </span>{" "}
+      <span class="term-prompt__glyphs" aria-hidden="true">
+        {" "}
+        ${" "}
+      </span>{" "}
+      <span class="term-prompt__dollar" aria-hidden="true">
+        layout prose
+      </span>{" "}
+      <span class="sr-only">Layout grid and prose</span>
+    </h2>
+    <div class="md-grid sg-gap">
+      <Card title="1 / 2 / 3 columns">md-grid: compact, medium, expanded.</Card>
+      <Card title="Cell two">Cells share the container width.</Card>
+      <Card title="Cell three">Resize to check the switch points.</Card>
+    </div>
+    <div class="md-prose">
+      <h2>Prose heading</h2>
+      <p>
+        Body copy with a <a href="#sg-layout">link</a> and{" "}
+        <code>inline code</code>. Prose carries blog posts and project pages.
+      </p>
+      <h3>Lists and quote</h3>
+      <ul>
+        <li>First item</li>
+        <li>Second item</li>
+      </ul>
+      <blockquote>A quote, set off with the primary colour.</blockquote>
+      <pre><code>const slot = "title-medium";</code></pre>
+    </div>
+  </section>
+
+  <section aria-labelledby="sg-overlays">
+    <h2 class="term-prompt" id="sg-overlays">
+      <span class="term-prompt__path" aria-hidden="true">
+        {" "}
+        ~/styleguide{" "}
+      </span>{" "}
+      <span class="term-prompt__glyphs" aria-hidden="true">
+        {" "}
+        ${" "}
+      </span>{" "}
+      <span class="term-prompt__dollar" aria-hidden="true">
+        {" "}
+        overlays fab{" "}
+      </span>{" "}
+      <span class="sr-only">Panel, toast and FAB</span>
+    </h2>
+    <p>
+      The round button at the corner is a live FAB: click it, or any toast
+      button, and the FAB lifts clear of the toast on compact widths.
+    </p>
+    <div class="sg-row">
+      <button
+        type="button"
+        class="md-button"
+        data-variant="tonal"
+        id="sg-panel-open"
+      >
+        Open panel
+      </button>
+      {["info", "success", "error"].map((tone) => (
+        <button
+          type="button"
+          class="md-button"
+          data-variant="outlined"
+          data-toast={tone}
+        >
+          Toast: {tone}
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <Fab label="Sample action (draft)" />
+
+  <Panel id="sg-panel" title="Sample panel">
+    <p>Sample content. Drag the handle down on a phone to dismiss.</p>
+  </Panel>
+
+  <script>
+    // Per-page init: page-load fires on first load and after every client
+    // router swap, so freshly swapped DOM is wired each time.
+    import { initPanel } from "../lib/overlays/panel";
+    import { toast, type ToastTone } from "../lib/overlays/toast";
+    import { growFrom, shrinkTo, flipList } from "../lib/motion/flip";
+
+    document.addEventListener("astro:page-load", () => {
+      const panel = document.getElementById("sg-panel");
+      const trigger = document.getElementById("sg-panel-open");
+      if (panel instanceof HTMLDialogElement && trigger)
+        initPanel(panel, trigger);
+      for (const el of document.querySelectorAll<HTMLElement>("[data-toast]"))
+        el.addEventListener("click", () => {
+          const tone = el.dataset.toast as ToastTone;
+          toast({ message: `Sample ${tone} toast`, tone });
+        });
+      document
+        .querySelector(".md-fab:not(.md-fab--static)")
+        ?.addEventListener("click", () =>
+          toast({ message: "The FAB lifts while a toast shows" }),
+        );
+      const detail = document.getElementById("sg-grow-detail");
+      const growTrigger = document.getElementById("sg-grow-trigger");
+      const growClose = document.getElementById("sg-grow-close");
+      if (detail instanceof HTMLElement && growTrigger && growClose) {
+        growTrigger.addEventListener("click", () => {
+          if (!detail.hidden) return;
+          // Hand the reveal to growFrom so the neighbours it displaces
+          // glide aside instead of popping.
+          void growFrom(detail, growTrigger, () => {
+            detail.hidden = false;
+          });
+        });
+        growClose.addEventListener("click", () => {
+          if (detail.hidden) return;
+          void shrinkTo(detail, growTrigger, (el) => {
+            el.hidden = true;
+          });
+        });
+      }
+      const grid = document.getElementById("sg-flip-grid");
+      if (grid instanceof HTMLElement) {
+        const originals = new Map<string, HTMLElement>();
+        for (const el of grid.querySelectorAll<HTMLElement>("[data-topic]"))
+          originals.set(
+            el.dataset.topic ?? "",
+            el.cloneNode(true) as HTMLElement,
+          );
+        for (const chip of document.querySelectorAll<HTMLElement>(
+          "#sg-filter [data-filter]",
+        ))
+          chip.addEventListener("click", () => {
+            const topic = chip.dataset.filter ?? "all";
+            flipList(grid, () => {
+              for (const el of [...grid.children] as HTMLElement[])
+                if (el.dataset.topic !== topic && topic !== "all")
+                  el.dataset.flipExit = "";
+              for (const [t, el] of originals)
+                if (
+                  (t === topic || topic === "all") &&
+                  !grid.querySelector(`[data-topic="${t}"]`)
+                )
+                  grid.append(el.cloneNode(true) as HTMLElement);
+            });
+            for (const c of document.querySelectorAll(
+              "#sg-filter [data-filter]",
+            ))
+              c.setAttribute("aria-pressed", String(c === chip));
+          });
+      }
+    });
+  </script>
+
+  <style>
+    /* Placement-only utilities below; identity lives in component classes. */
+    .sg-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-block: 1rem;
+    }
+    .sg-fields {
+      display: grid;
+      gap: 1rem;
+      max-inline-size: 24rem;
+      margin-block: 1rem;
+    }
+    .sg-type {
+      display: grid;
+      gap: 0.5rem;
+      margin-block: 1rem;
+      padding: 0;
+      list-style: none;
+    }
+    .sg-gap {
+      margin-block: 1rem;
+    }
+    .sg-grow-detail {
+      max-inline-size: 24rem;
+      margin-block: 1rem;
+    }
+    .sr-only {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    section {
+      margin-block: 2rem;
+    }
+    .sg-title {
+      font: var(--md-sys-type-headline);
+      white-space: nowrap;
+    }
+
+    /* term-type is an overflow:hidden inline-block; its default bottom baseline
+       pushed the line box taller. Top-align keeps the heading to one 32px line. */
+    .sg-title .term-type {
+      vertical-align: top;
+    }
+  </style>
+</BaseLayout>

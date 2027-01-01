@@ -1,0 +1,38 @@
+---
+/** Settings: mode, accent, font, shape, motion, CRT. Radios are real inputs. */
+import { DEFAULT_SETTINGS, SETTING_GROUPS } from "../../config/theme";
+import Panel from "./Panel.astro";
+---
+
+<Panel id="settings-panel" title="Settings">
+  <div class="md-settings">
+    {SETTING_GROUPS.map((group) => (
+      <fieldset class="md-settings__group">
+        <legend class="md-settings__group-label">{group.label}</legend>
+        <div class="md-settings__options">
+          {group.options.map((option) => (
+            <label>
+              <input
+                class="md-settings__option"
+                type="radio"
+                name={`theme-${group.key}`}
+                data-setting-key={group.key}
+                value={option.value}
+                checked={DEFAULT_SETTINGS[group.key] === option.value}
+              />
+              <span class="md-chip md-chip--selectable">{option.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    <button
+      type="button"
+      class="md-button md-settings__reset"
+      data-variant="text"
+      data-reset-theme
+    >
+      Reset to defaults
+    </button>
+  </div>
+</Panel>

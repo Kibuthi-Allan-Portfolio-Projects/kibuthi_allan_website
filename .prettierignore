@@ -12,3 +12,4 @@ data/
 logs/
 .vscode/
 __pycache__/
+.github/modernize/

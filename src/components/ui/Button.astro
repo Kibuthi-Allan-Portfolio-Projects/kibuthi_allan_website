@@ -1,0 +1,30 @@
+---
+/** Material button. Variants are typed and mapped to data-variant —
+ *  never string-built class names. */
+interface Props {
+  variant?: "filled" | "tonal" | "text" | "outlined";
+  href?: string;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  class?: string;
+}
+const {
+  variant = "filled",
+  href,
+  type = "button",
+  disabled = false,
+  class: className,
+} = Astro.props;
+const Tag = href ? "a" : "button";
+---
+
+<Tag
+  class:list={["md-button", className]}
+  data-variant={variant}
+  href={href}
+  type={href ? undefined : type}
+  disabled={href ? undefined : disabled || undefined}
+  aria-disabled={href && disabled ? "true" : undefined}
+>
+  <slot />
+</Tag>

@@ -1,0 +1,135 @@
+/*
+ * base.css — reset and document-level styles.
+ * Targets 320px first; enhanced upward with medium:/expanded: only.
+ * No max-width media queries. Hover is an enhancement only.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* 200% zoom: root font stays user-scalable — never lock it. */
+}
+body {
+  min-height: 100dvh;
+  padding: var(--md-comp-margin-compact);
+  background-color: var(--md-sys-color-background);
+  color: var(--md-sys-color-on-surface);
+  font: var(--md-sys-type-body);
+  -webkit-font-smoothing: antialiased;
+  /* Safe areas for notched phones; landscape check is manual QA. */
+  padding-left: max(var(--md-comp-margin-compact), env(safe-area-inset-left));
+  padding-right: max(var(--md-comp-margin-compact), env(safe-area-inset-right));
+  padding-bottom: max(
+    var(--md-comp-margin-compact),
+    env(safe-area-inset-bottom)
+  );
+  padding-top: max(var(--md-comp-margin-compact), env(safe-area-inset-top));
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font: var(--md-sys-type-headline);
+  color: var(--md-sys-color-on-surface-strong);
+  overflow-wrap: break-word;
+}
+h1 {
+  font: var(--md-sys-type-display);
+}
+p {
+  max-width: var(--md-comp-content-max);
+  overflow-wrap: break-word;
+}
+a {
+  color: var(--md-sys-color-secondary);
+  text-decoration-color: color-mix(
+    in srgb,
+    var(--md-sys-color-secondary) 50%,
+    transparent
+  );
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+code,
+pre,
+kbd {
+  font-family: var(--md-sys-font-mono);
+  font-size: var(--md-sys-type-code-size, 0.875rem);
+}
+:focus-visible {
+  outline: var(--md-comp-focus-ring);
+  outline-offset: var(--md-comp-focus-offset);
+  border-radius: var(--md-sys-shape-small);
+}
+::selection {
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-secondary) 40%,
+    transparent
+  );
+}
+@media (width >= 37.5rem) {
+  body {
+    padding: var(--md-comp-margin-medium);
+    padding-left: max(var(--md-comp-margin-medium), env(safe-area-inset-left));
+    padding-right: max(
+      var(--md-comp-margin-medium),
+      env(safe-area-inset-right)
+    );
+  }
+}
+/* Keep the last content clear of the fixed bottom nav (compact only). */
+main {
+  padding-bottom: calc(
+    var(--md-comp-bottom-nav-height) + env(safe-area-inset-bottom)
+  );
+}
+@media (width >= 37.5rem) {
+  main {
+    padding-bottom: 0;
+  }
+}
+/* Skip link — first focusable element, visible on focus only. */
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--md-comp-margin-compact);
+  top: var(--md-comp-margin-compact);
+  z-index: 100;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border-radius: var(--md-sys-shape-medium);
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+  transform: none;
+}

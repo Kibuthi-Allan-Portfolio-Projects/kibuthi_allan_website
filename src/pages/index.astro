@@ -1,16 +1,24 @@
 ---
+/** Home skeleton (Phase 1). Real content arrives in Phase 2. */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Card from "../components/ui/Card.astro";
+import DraftBadge from "../components/ui/DraftBadge.astro";
+import { SITE } from "../config/site";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
-  </head>
-  <body>
-    <h1>Astro</h1>
-  </body>
-</html>
+<BaseLayout title={`${SITE.name} (draft)`} noindex>
+  <section class="grid gap-4 py-8">
+    <h1>
+      {SITE.name}
+      <span class="md-cursor" aria-hidden="true"></span>
+    </h1>
+    <p>
+      <DraftBadge />
+    </p>
+    <p>{SITE.headline}</p>
+    <Card title="Projects">
+      <DraftBadge status="sample" /> Sample placeholder: project cards arrive in
+      Phase 2.
+    </Card>
+  </section>
+</BaseLayout>

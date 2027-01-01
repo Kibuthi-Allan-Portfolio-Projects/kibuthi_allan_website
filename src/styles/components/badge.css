@@ -1,0 +1,22 @@
+/* .md-badge — small status label. */
+.md-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--md-sys-shape-small);
+  font: var(--md-sys-type-label-medium);
+  letter-spacing: 0.02em;
+}
+.md-badge--error {
+  background-color: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error);
+}
+.md-badge--neutral {
+  background-color: var(--md-sys-color-surface-variant);
+  color: var(--md-sys-color-on-surface-muted);
+}
+.md-badge--primary {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}

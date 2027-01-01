@@ -1,4 +1,5 @@
 {
+  "$schema": "https://repomix.com/schemas/latest/schema.json",
   "output": {
     "filePath": "repomix-output-for-k_a_W-site.xml",
     "style": "xml",
@@ -35,7 +36,6 @@
       ".github/**",
       "pnpm-lock.yaml",
       "LICENSE",
-      ".gitignore",
       "repomix.config.json",
       "lefthook.yml",
       ".prettierrc.json",

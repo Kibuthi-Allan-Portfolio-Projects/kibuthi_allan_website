@@ -1,0 +1,28 @@
+/*
+ * CRT accent — subtle scanline + glow, off by default ([data-crt="on"]).
+ * Static gradients only (no flicker). Never reduces text contrast below AA.
+ */
+.md-crt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--md-comp-z-crt);
+  pointer-events: none;
+  opacity: var(--md-sys-crt-opacity);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--md-sys-crt-scanline) 0px,
+    var(--md-sys-crt-scanline) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+.md-crt-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 60%,
+    var(--md-sys-crt-vignette) 100%
+  );
+}

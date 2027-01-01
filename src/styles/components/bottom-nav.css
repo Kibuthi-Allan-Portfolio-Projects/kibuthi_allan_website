@@ -1,0 +1,48 @@
+/* .md-bottom-nav — 56dp, compact only (medium+ uses the top app bar). */
+.md-bottom-nav {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--md-comp-z-bottom-nav);
+  display: flex;
+  block-size: calc(
+    var(--md-comp-bottom-nav-height) + env(safe-area-inset-bottom)
+  );
+  padding-bottom: env(safe-area-inset-bottom);
+  background-color: var(--md-sys-color-surface);
+  background-image: linear-gradient(
+    var(--md-sys-color-surface-elev-2),
+    var(--md-sys-color-surface-elev-2)
+  );
+  box-shadow: var(--md-sys-shadow-nav);
+}
+.md-bottom-nav__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  border: none;
+  background: none;
+  font: var(--md-sys-type-label-medium);
+  color: var(--md-sys-color-on-surface-muted);
+  text-decoration: none;
+}
+.md-bottom-nav__item[aria-current="page"] {
+  color: var(--md-sys-color-primary);
+}
+.md-bottom-nav__item:focus-visible {
+  outline: var(--md-comp-focus-ring);
+  outline-offset: -2px;
+}
+@media (width >= 37.5rem) {
+  .md-bottom-nav {
+    display: none;
+  }
+}
+.md-bottom-nav__draft {
+  font: var(--md-sys-type-label-small);
+  text-transform: uppercase;
+  color: var(--md-sys-color-secondary);
+}

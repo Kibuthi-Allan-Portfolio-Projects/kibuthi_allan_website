@@ -1,13 +1,18 @@
+# yaml-language-server: $schema=https://lefthook.dev/schema.json
 #   Refer for explanation to following link: https://lefthook.dev/configuration/
 
 pre-commit:
+  piped: true # sequential: format may rewrite files the token guard reads
   commands:
     format:
       glob: "*.{astro,ts,tsx,js,mjs,css,md,json,yml,yaml,html,mdx}"
       run: pnpm exec prettier --write {staged_files}
       stage_fixed: true
+    tokens:
+      glob: "*.{astro,ts,css,mjs}"
+      run: pnpm run verify:tokens
 
 pre-push:
   commands:
-    check:
-      run: pnpm run check
+    build:
+      run: pnpm run build

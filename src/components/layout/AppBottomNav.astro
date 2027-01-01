@@ -1,0 +1,28 @@
+---
+/** Bottom nav, 56dp, compact only. */
+import { NAV_ITEMS, isCurrent } from "../../config/navigation";
+---
+
+<nav class="md-bottom-nav" aria-label="Primary">
+  {NAV_ITEMS.map((item) => (
+    <a
+      class="md-bottom-nav__item"
+      href={item.href}
+      aria-current={
+        isCurrent(item.href, Astro.url.pathname) ? "page" : undefined
+      }
+    >
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d={item.icon} />
+      </svg>
+      <span>{item.label}</span>
+      {!item.ready && <span class="md-bottom-nav__draft">draft</span>}
+    </a>
+  ))}
+</nav>

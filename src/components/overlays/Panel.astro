@@ -1,0 +1,38 @@
+---
+/** One panel: bottom sheet on compact, side sheet from medium up. */
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+
+<dialog class="md-panel" id={id} aria-labelledby={`${id}-title`}>
+  <div class="md-panel__top" data-panel-drag>
+    <div class="md-panel__handle" aria-hidden="true"></div>
+    <header class="md-panel__header">
+      <h2 class="md-panel__title" id={`${id}-title`}>
+        {title}
+      </h2>
+      <button
+        type="button"
+        class="md-panel__close"
+        data-panel-close
+        aria-label={`Close ${title}`}
+      >
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5Z" />
+        </svg>
+      </button>
+    </header>
+  </div>
+  <div class="md-panel__body">
+    <slot />
+  </div>
+</dialog>

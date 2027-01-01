@@ -1,0 +1,42 @@
+---
+/** Top app bar, 56dp. Compact: pairs with the bottom nav; medium+: primary nav. */
+import { NAV_ITEMS, isCurrent } from "../../config/navigation";
+import { SITE } from "../../config/site";
+---
+
+<header class="md-app-bar">
+  <a class="md-app-bar__title" href="/">
+    {SITE.prompt}
+  </a>
+  <nav class="md-app-bar__nav" aria-label="Primary">
+    {NAV_ITEMS.map((item) => (
+      <a
+        class="md-app-bar__link"
+        href={item.href}
+        aria-current={
+          isCurrent(item.href, Astro.url.pathname) ? "page" : undefined
+        }
+      >
+        {item.label}
+        {!item.ready && <small>(draft)</small>}
+      </a>
+    ))}
+  </nav>
+  <button
+    type="button"
+    class="md-app-bar__action"
+    data-open-settings
+    aria-label="Open theme settings"
+  >
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z" />
+      <path d="M12 2a1 1 0 0 1 1 1v2.07A7.004 7.004 0 0 1 18.93 10H21a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2.07A7.004 7.004 0 0 1 13 18.93V21a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-2.07A7.004 7.004 0 0 1 5.07 14H3a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1h2.07A7.004 7.004 0 0 1 11 5.07V3a1 1 0 0 1 1-1Z" />
+    </svg>
+  </button>
+</header>
