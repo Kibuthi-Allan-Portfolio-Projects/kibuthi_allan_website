@@ -391,13 +391,17 @@ const TYPE_SLOTS = [
       if (detail instanceof HTMLElement && growTrigger && growClose) {
         growTrigger.addEventListener("click", () => {
           if (!detail.hidden) return;
-          detail.hidden = false;
-          growFrom(detail, growTrigger);
+          // Hand the reveal to growFrom so the neighbours it displaces
+          // glide aside instead of popping.
+          void growFrom(detail, growTrigger, () => {
+            detail.hidden = false;
+          });
         });
-        growClose.addEventListener("click", async () => {
+        growClose.addEventListener("click", () => {
           if (detail.hidden) return;
-          await shrinkTo(detail, growTrigger);
-          detail.hidden = true;
+          void shrinkTo(detail, growTrigger, (el) => {
+            el.hidden = true;
+          });
         });
       }
       const grid = document.getElementById("sg-flip-grid");
